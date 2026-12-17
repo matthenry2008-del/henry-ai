@@ -191,6 +191,8 @@ html{scroll-padding-top:140px}
 .turn{font-size:clamp(22px,2.3vw,30px);font-weight:800;color:#fff;margin:14px 0 26px;text-shadow:0 0 6px #07080a,0 0 14px #07080a,0 0 24px #07080a}.turn span{color:#B8F000}
 @media(prefers-reduced-motion:reduce){.rot{display:none}.rotlist{display:block}}
 @media print{.rot{display:none}.rotlist{display:block}}
+
+@media(max-width:600px){.rot{min-height:4em}#amap .mbox{overflow-x:auto;-webkit-overflow-scrolling:touch}#amap svg{width:680px;max-width:none}#amap .mbox:after{content:"Swipe to see the whole map →";display:block;font-size:12px;color:var(--ash);padding:6px 12px}}
 </style></head><body>
 <nav><div class="w"><img src="logo-tight.png" alt="Henry AI Consulting"><div class="l"><a href="#evaluation">See</a><a href="#amap">Map</a><a href="#dash">Dashboard</a><a href="#build">Build</a><a href="#run">Run</a><a href="#about">About</a><a class="btn" href="#contact">Book a call</a></div></div></nav>
 <header class="hero"><canvas id="rain" aria-hidden="true"></canvas><img id="eye" src="eye-turned.png" alt="The Henry AI Consulting eye looking across a stream of data">
