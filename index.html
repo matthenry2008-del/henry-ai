@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Henry AI Consulting</title>
+<meta name="claude:search" content="Draft homepage for an AI consulting firm for small and mid-size businesses. Near-black, Raycast-inspired site with a glowing eye whose cone of vision fills with streaming binary digits, a command-palette style list and sections for the AI business evaluation, process, deliverables, about and contact. Works like a one-page business website.">
+<link rel="icon" href="eye.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--canvas:#07080a;--surf:#0d0d0d;--elev:#101111;--cardc:#121212;--line:#242728;--ink:#f4f4f6;--body:#cdcdcd;--mute:#9c9c9d;--ash:#6a6b6c;--chr:#B8F200;--org:#FF5E00;--g:linear-gradient(90deg,#4C9AFF,#8B3DFF,#FF6A00,#B8F000);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--canvas);color:var(--body);font:16px/1.6 Inter,system-ui,sans-serif;font-feature-settings:"calt","kern","liga","ss03";overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);margin:0 0 .45em}
+h1{font-size:clamp(40px,5.4vw,64px);font-weight:600;line-height:1.1}
+h2{font-size:clamp(32px,4.6vw,56px);font-weight:500;line-height:1.17;letter-spacing:.2px}
+h3{font-size:22px;font-weight:500;line-height:1.15}
+a{color:inherit}p{margin:0 0 1em}
+.w{max-width:1200px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:var(--canvas);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:24px;height:128px}
+nav img{height:100px}nav .l{margin-left:auto;display:flex;gap:24px;align-items:center}
+nav .l a{text-decoration:none;font-size:14px;font-weight:500;color:var(--mute);letter-spacing:.2px}nav .l a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:8px 16px;border-radius:8px;background:#fff;color:#000;font:500 14px/1.6 Inter;letter-spacing:.2px;text-decoration:none;border:0;cursor:pointer}
+.btn:active{background:#e8e8e8}
+.btn.o{background:transparent;color:#fff;border:1px solid var(--line)}
+nav .l .btn{color:#000;height:36px}
+.hero{position:relative;min-height:clamp(560px,calc(100vh - 128px),860px);overflow:hidden;display:flex;align-items:center;justify-content:flex-end;padding:48px clamp(24px,4vw,64px)}
+.ht{position:relative;width:min(560px,48%);padding:32px;border-radius:16px;}
+#rain{position:absolute;inset:0;width:100%;height:100%}
+#eye{position:absolute;left:clamp(8px,4vw,64px);top:50%;height:min(54%,420px);transform:translateY(-50%);filter:drop-shadow(0 0 50px #2F80ED77)}
+.tag{display:inline-flex;gap:6px;padding:4px 10px;background:var(--elev);border:1px solid var(--line);border-radius:9999px;font-size:14px;color:var(--body);margin-bottom:24px}.tag em{font-style:normal;color:var(--org);font-weight:500}
+.hero p{font-size:18px;color:#e6e6e6}.ht .sub,.ht p{text-shadow:0 0 6px #07080a,0 0 14px #07080a,0 0 24px #07080a}.tl{font:italic 700 clamp(42px,5.6vw,80px)/1.02 Inter,sans-serif;color:#B8F000;letter-spacing:-.01em;margin-bottom:20px;text-shadow:0 0 28px #B8F00055}.tl em{font-weight:900;color:#FF6A00;text-shadow:0 0 28px #FF6A0077}.sub{font-size:clamp(22px,2.2vw,30px);font-weight:500;color:var(--ink);line-height:1.25;margin-bottom:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.bar{height:1px;background:var(--g);opacity:.6}
+section{padding:96px 0;border-top:1px solid var(--line)}
+.head{max-width:720px}.grad{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone;background:linear-gradient(90deg,#4C9AFF 0%,#4C9AFF 15%,#A77BFF 38%,#FF6A00 68%,#B8F000 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:600}.head p{font-size:18px}
+.pal{margin-top:48px;border:1px solid var(--line);border-radius:16px;background:var(--surf);overflow:hidden;padding:8px}
+.pal .q{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;margin-bottom:8px;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px}
+.pal .q b{color:#fff;font-weight:500}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px;border-radius:6px}
+.row:hover,.row:first-child{background:var(--cardc)}
+.row i{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:15px;color:#000}
+.row b{display:block;font-weight:500;color:#fff}.row span{color:var(--mute);font-size:14px}
+kbd{font:400 12px/18px Inter;color:var(--body);background:linear-gradient(#121212,#0d0d0d);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.pal .foot{display:flex;justify-content:flex-end;gap:8px;align-items:center;padding:10px 12px 4px;margin-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:48px}
+.steps div,.del div{border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--surf)}
+.steps small{display:inline-block;font-size:12px;letter-spacing:.4px;color:var(--chr);background:#B8F2001f;border-radius:4px;padding:2px 8px;margin-bottom:14px}
+.steps p,.del p{color:var(--mute);margin:0}
+.del{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:48px}
+.del div{background:var(--elev)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:center}
+.about img{width:100%;max-width:300px;justify-self:center}
+form{display:grid;gap:12px;max-width:560px;margin-top:32px}
+input,textarea{font:16px Inter;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:var(--elev);color:#fff;min-height:44px}
+input::placeholder,textarea::placeholder{color:var(--ash)}
+form .btn{justify-self:start}
+input:focus,textarea:focus,a:focus-visible,button:focus-visible{outline:2px solid var(--chr);outline-offset:2px}
+#ok{color:var(--chr);display:none}
+footer{padding:64px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer img{height:28px}
+.note{font-size:13px;color:var(--ash);margin-top:8px}
+@media(max-width:820px){nav .w{height:72px}nav img{height:50px}.hero{flex-direction:column;justify-content:flex-start;padding-top:calc(min(44vw,230px) + 40px)}#eye{top:20px;height:min(44vw,230px);transform:none;left:4px}section{padding:64px 0}.ht{width:100%;padding:16px 0;background:linear-gradient(#07080a00,#07080add 48px)}.hero .w,.about{grid-template-columns:1fr}nav .l a:not(.btn){display:none}.row kbd{display:none}.btn{height:44px}}
+@media print{
+ @page{size:letter;margin:0.5in}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body{background:#07080a!important}
+ nav,form,.cta{display:none!important}
+ #rain{display:none}
+ body{font-size:11pt}h1{font-size:30pt}h2{font-size:20pt}
+ section,.hero{padding:22px 0;break-inside:avoid}
+ .row,.steps div,.del div{break-inside:avoid}
+}
+html{scroll-padding-top:140px}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:48px}
+.path>div{border:1px solid var(--line);border-radius:10px;padding:28px;background:var(--surf);position:relative}
+.path b{display:block;font-size:34px;font-weight:800;letter-spacing:-.5px;margin-bottom:6px}
+.path h3{margin:0 0 8px}.path p{color:var(--mute);margin:0}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:40px}
+.finds>div{border-left:3px solid var(--c);padding:6px 0 6px 16px}.finds b{display:block;color:#fff;font-weight:600}.finds span{color:var(--mute);font-size:14px}
+.build{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:48px}
+.build>div{border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--elev);display:flex;flex-direction:column}
+.build h3{margin:0 0 8px}.build p{color:var(--mute);margin:0 0 18px;flex:1}
+.build .pr{font-size:14px;color:var(--ink)}.build .pr strong{font-size:22px;font-weight:700;color:var(--chr)}
+.build .unit{font-size:12px;color:var(--ash);margin-top:6px}
+.lead{margin-top:28px;color:var(--body)}
+.run{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:40px}
+.run>div{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--surf);color:var(--body)}
+@media print{.path div,.build div,.run>div{break-inside:avoid}}
+
+#amap .mapw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin-top:32px}
+@media(max-width:900px){#amap .mapw{grid-template-columns:minmax(0,1fr)}}
+#amap .mbox{background:radial-gradient(circle at 30% 20%,#0c1630,var(--canvas) 70%);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#amap svg{display:block;width:100%;height:auto}
+#amap .n rect{fill:#0d1424;stroke:#2a3858;stroke-width:1.5}
+#amap .n text{fill:var(--ink);font:600 13px Inter,sans-serif;text-anchor:middle}
+#amap .n .s{fill:var(--mute);font:400 11px Inter,sans-serif}
+#amap .n{opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .6s,transform .6s;transform:scale(.7);cursor:pointer}
+#amap .n.on{opacity:1;transform:scale(1)}
+#amap .n.ok rect{stroke:#2F80ED}#amap .n.hot rect{stroke:#FF6A00;stroke-width:2.5}#amap .n.sel rect{fill:#1a1430}
+#amap .e{fill:none;stroke:#2F80ED;stroke-width:2;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1s;opacity:.7}
+#amap .e.on{stroke-dashoffset:0}#amap .e.hot{stroke:#FF6A00}
+#amap .flow{fill:none;stroke:#B8F000;stroke-width:2.5;stroke-dasharray:2 18;opacity:0;animation:amfl 1.2s linear infinite}
+#amap .flow.on{opacity:.8}
+@keyframes amfl{to{stroke-dashoffset:-20}}
+#amap .halo{fill:#FF6A00;opacity:0}#amap .halo.on{animation:ampu 1.8s ease-out infinite}
+#amap .halo.st{opacity:.18;r:var(--r1)}
+@keyframes ampu{0%{opacity:.55;r:var(--r0)}100%{opacity:0;r:var(--r1)}}
+#amap .side{display:grid;gap:12px;align-content:start}
+#amap .cd{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px}
+#amap .cd h4{font-size:15px;font-weight:700;margin:0 0 8px;color:#fff}
+#amap .big{font-size:34px;font-weight:800;line-height:1;color:#FF6A00}#amap .big small{font-size:14px;font-weight:600;color:var(--mute)}
+#amap .bars div{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0;color:var(--body)}
+#amap .bars i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#FF6A00,#B8F000)}
+#amap .bars span{width:110px;flex:none;color:var(--mute)}
+#amap .pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#2a1606;color:#FF6A00;margin-bottom:6px}
+#amap .fix{color:#B8F000}
+#amap .ctl{display:flex;gap:10px;margin-top:20px}
+#amap .ctl button{font:600 14px Inter,sans-serif;height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer}
+#amap .samp{font-size:13px;color:var(--ash);margin-top:12px}
+@media print{#amap .ctl{display:none}#amap .n,#amap .e{opacity:1!important;transform:none!important;stroke-dashoffset:0!important}#amap .mapw{grid-template-columns:minmax(0,1fr) 220px}}
+
+#dash .dw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:start;margin-top:40px}
+@media(max-width:900px){#dash .dw{grid-template-columns:minmax(0,1fr)}}
+#dash ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+#dash li{color:var(--body);padding-left:22px;position:relative}
+#dash li:before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--c,#4C9AFF)}
+#dash .rule{margin-top:24px;border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--surf);color:var(--body)}
+#dash .rule b{color:#B8F000}
+.db{background:#0b0d10;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 30px 80px #0008}
+.db .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:var(--mute)}
+.db .top b{color:#fff;font-size:15px}.db .live{color:#B8F000}.db .live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#B8F000;margin-right:6px;animation:dbp 1.6s infinite}
+@keyframes dbp{50%{opacity:.25}}
+.db .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.db .kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.db .t{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:12px}
+.db .t small{display:block;font-size:11px;color:var(--mute);letter-spacing:.3px;text-transform:uppercase}
+.db .t>b{display:block;font-size:22px;font-weight:700;color:#fff;margin-top:4px}
+.db .t i{font-style:normal;font-size:12px}.up{color:#B8F000}.dn{color:#FF6A00}
+.db .row2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;margin-top:10px}
+@media(max-width:560px){.db .row2{grid-template-columns:minmax(0,1fr)}}
+.db h5{margin:0 0 8px;font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+.db .flag{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--body)}
+.db .flag:first-of-type{border-top:0}
+.db .flag em{flex:none;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;height:fit-content}
+.db .r{background:#3a1405;color:#FF6A00}.db .y{background:#2b2a06;color:#E8D500}.db .g{background:#1d2b05;color:#B8F000}
+.db .cust{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;font-size:13px;color:var(--body);align-items:center}
+.db .cust .h{color:var(--mute);font-size:11px}
+.db svg{display:block;width:100%;height:auto}
+
+.anyt{margin-top:56px}.anyt h3{font-size:24px;margin:0 0 6px}.anyt>p{color:var(--mute);margin:0 0 20px;max-width:680px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;color:var(--body);background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.chips span.k{border-color:#B8F00066;color:#fff}
+.chips span.more{border-style:dashed;color:#B8F000}
+
+.dev{display:flex;align-items:flex-end;justify-content:center;gap:28px;margin:48px 0 8px;flex-wrap:wrap}
+.dev figure{margin:0;text-align:center}
+.dev figcaption{margin-top:14px;font-size:14px;color:var(--mute)}.dev figcaption b{display:block;color:#fff;font-weight:600;font-size:15px}
+.lap .scr{width:420px;height:262px;border:10px solid #1c1f22;border-bottom-width:14px;border-radius:14px 14px 4px 4px;background:#0b0d10;overflow:hidden;padding:12px;text-align:left}
+.lap .base{width:500px;height:14px;margin:0 auto;background:linear-gradient(#2a2e33,#15171a);border-radius:0 0 14px 14px;position:relative;left:-40px}
+.lap{width:420px}
+.tab .scr{width:220px;height:290px;border:10px solid #1c1f22;border-radius:20px;background:#0b0d10;overflow:hidden;padding:10px;text-align:left}
+.ph .scr{width:150px;height:300px;border:7px solid #1c1f22;border-radius:26px;background:radial-gradient(circle at 50% 0,#1a2440,#07080a 70%);overflow:hidden;padding:26px 8px 8px;text-align:left;position:relative}
+.ph .scr:before{content:"";position:absolute;top:7px;left:50%;width:44px;height:10px;margin-left:-22px;border-radius:9px;background:#000}
+.mini{font-size:9px;color:var(--mute)}.mini b{color:#fff}
+.mk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.mk div{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:6px}
+.mk small{display:block;font-size:7px;color:var(--mute);text-transform:uppercase}.mk strong{display:block;font-size:13px;color:#fff}
+.mbars{display:flex;align-items:flex-end;gap:4px;height:130px;margin-top:10px;padding:8px;background:var(--surf);border:1px solid var(--line);border-radius:6px}
+.mbars i{flex:1;border-radius:2px;background:linear-gradient(#FF6A00,#A77BFF 60%,#4C9AFF)}
+.mf{display:flex;gap:6px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line);font-size:9px;color:var(--body);line-height:1.35}
+.mf em{flex:none;font-style:normal;font-size:7px;font-weight:700;padding:1px 5px;border-radius:99px}
+.ntime{text-align:center;color:#fff;font-size:30px;font-weight:300;line-height:1;margin:6px 0 2px}.ndate{text-align:center;font-size:9px;color:var(--mute);margin-bottom:14px}
+.note2{background:#1b1e23ee;border-radius:12px;padding:8px;margin-bottom:6px;font-size:9px;color:var(--body);line-height:1.35}
+.note2 b{display:flex;justify-content:space-between;font-size:8px;color:var(--mute);font-weight:600;margin-bottom:3px}.note2 strong{color:#fff}
+@media(max-width:900px){.lap{width:300px}.lap .scr{width:300px;height:190px}.lap .base{width:350px;left:-25px}.mbars{height:44px}.mk strong{font-size:11px}}
+
+#dash .punch{font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.2;color:#fff;margin:8px 0 14px}#dash .punch span{color:#B8F000}
+.vs{margin-top:56px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vs div{display:grid;grid-template-columns:1fr 1fr}
+.vs div>*{padding:14px 18px;border-top:1px solid var(--line);font-size:15px}
+.vs div:first-child>*{border-top:0;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
+.vs div>*:first-child{color:var(--mute);background:var(--surf)}
+.vs div>*:last-child{color:#fff;background:var(--elev);border-left:1px solid var(--line)}
+.vs div:first-child>*:last-child{color:#B8F000}
+
+.rot{font-size:clamp(20px,2vw,27px);font-weight:500;color:var(--ink);line-height:1.3;min-height:2.6em;text-shadow:0 0 6px #07080a,0 0 14px #07080a,0 0 24px #07080a}
+.rot span{display:inline-block;border-left:3px solid #FF6A00;padding-left:14px;transition:opacity .5s,transform .5s}
+.rot span.out{opacity:0;transform:translateY(8px)}
+.rotlist{display:none;list-style:none;padding:0;margin:0 0 4px;font-size:18px;color:var(--ink);text-shadow:0 0 6px #07080a,0 0 14px #07080a}
+.rotlist li{border-left:3px solid #FF6A00;padding-left:12px;margin:6px 0}
+.turn{font-size:clamp(22px,2.3vw,30px);font-weight:800;color:#fff;margin:14px 0 26px;text-shadow:0 0 6px #07080a,0 0 14px #07080a,0 0 24px #07080a}.turn span{color:#B8F000}
+@media(prefers-reduced-motion:reduce){.rot{display:none}.rotlist{display:block}}
+@media print{.rot{display:none}.rotlist{display:block}}
+</style></head><body>
+<nav><div class="w"><img src="logo-tight.png" alt="Henry AI Consulting"><div class="l"><a href="#evaluation">See</a><a href="#amap">Map</a><a href="#dash">Dashboard</a><a href="#build">Build</a><a href="#run">Run</a><a href="#about">About</a><a class="btn" href="#contact">Book a call</a></div></div></nav>
+<header class="hero"><canvas id="rain" aria-hidden="true"></canvas><img id="eye" src="eye-turned.png" alt="The Henry AI Consulting eye looking across a stream of data">
+<div class="ht">
+<h1 class="tl">See what was <em>invisible.</em></h1>
+<div class="rot" aria-live="off"><span id="rotl">A vendor billing you twice, and nobody catches it.</span></div>
+<ul class="rotlist"></ul>
+<div class="turn">It's all in your data. <span>AI helps you see it.</span></div>
+<div class="cta"><a class="btn" href="#contact">Book an intro call</a><a class="btn o" href="#path">See how it works</a></div>
+</div></header>
+<div class="bar"></div>
+
+<section id="path"><div class="w">
+<div class="head"><h2><span class="grad">See. Build. Run.</span></h2>
+<p>Most AI projects fail because they automate the wrong thing. We look at the whole business first, so every build pays for itself.</p></div>
+<div class="path">
+<div><b style="color:#4C9AFF">See</b><h3>The AI Business Evaluation</h3><p>Every product line, customer, vendor and workflow, read by AI and checked by a person. You get a ranked plan and an Automation Map.</p></div>
+<div><b style="color:#FF6A00">Build</b><h3>Automations and AI agents</h3><p>Fixed-price builds that take work off your plate: collections, inbox and calendar, phones, and the manual steps that slow you down.</p></div>
+<div><b style="color:#B8F000">Run</b><h3>Run and improve</h3><p>A monthly plan that keeps everything working, measures the results and adds the next automation.</p></div>
+</div></div></section>
+
+<section id="evaluation"><div class="w">
+<div class="head"><h2><span class="grad">The AI Business Evaluation</span></h2>
+<p>Most owners look at one report at a time. AI reads all of it at once and finds the patterns people miss. We start with the whole business, then rank every opportunity on real numbers.</p></div>
+<div class="pal"><div class="q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Evaluate <b>your business</b></div>
+<div id="rows"></div><div class="foot">Open evaluation <kbd>↵</kbd> Actions <kbd>⌘</kbd><kbd>K</kbd></div></div>
+</div></section>
+
+<section id="amap"><div class="w">
+<div class="head"><h2><span class="grad">Your Automation Map</span></h2>
+<p>As the evaluation loads each data source, it draws a map of how your business actually runs. Orange steps are bottlenecks, pulsing by the hours they cost you each week. Tap a step to see what we found and the automation or AI agent that fixes it.</p></div>
+<div class="mapw"><div class="mbox"><svg id="amsvg" viewBox="0 0 1000 600" role="img" aria-label="Sample process map with bottlenecks highlighted"></svg></div>
+<div class="side">
+<div class="cd"><h4>Hours lost per week, found so far</h4><div class="big" id="amtot">0 <small>hrs/week</small></div><div class="bars" id="ambars"></div></div>
+<div class="cd" id="amdet"><h4>Tap a step</h4><p style="margin:0;color:var(--mute);font-size:14px">Details appear here once the step is on the map.</p></div>
+</div></div>
+<div class="ctl"><button id="amplay">Replay</button><button id="amall">Show all</button></div>
+<p class="samp">Sample map with made-up numbers, for illustration only. Yours is built from your own data.</p>
+</div></section>
+
+<section id="dash"><div class="w">
+<div class="head"><h2><span class="grad">Your Owner's Dashboard</span></h2>
+<p class="punch">Spreadsheets and charts show you numbers. <span>This tells you what's wrong.</span></p>
+<p>You don't need another spreadsheet. You need someone watching it. Wherever you are, in the office, on vacation or in the truck, on your laptop, tablet or phone, 24/7.</p></div>
+<div class="dev" aria-label="The dashboard on a laptop, a tablet and a phone">
+<figure class="lap"><div class="scr"><div class="mini"><b>Good morning. Here's yesterday.</b> <span style="float:right;color:#B8F000">● Live</span></div>
+<div class="mk"><div><small>Sales</small><strong>$48,210</strong></div><div><small>Gross profit</small><strong>31.4%</strong></div><div><small>To collect</small><strong>$212k</strong></div><div><small>Open POs</small><strong>27</strong></div></div>
+<div class="mbars"><i style="height:55%"></i><i style="height:62%"></i><i style="height:66%"></i><i style="height:48%"></i><i style="height:58%"></i><i style="height:70%"></i><i style="height:64%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:63%"></i><i style="height:75%"></i><i style="height:68%"></i><i style="height:80%"></i><i style="height:86%"></i></div></div><div class="base"></div>
+<figcaption><b>At the office</b>The whole business on one screen</figcaption></figure>
+<figure class="tab"><div class="scr"><div class="mini"><b>Flags today</b></div>
+<div class="mf" style="border:0"><em class="r" style="background:#3a1405;color:#FF6A00">Review</em><span>New 1-star Google review. Reply drafted.</span></div>
+<div class="mf"><em style="background:#3a1405;color:#FF6A00">Customer</em><span>Lakeside Collision: 1 order, normally 6.</span></div>
+<div class="mf"><em style="background:#3a1405;color:#FF6A00">Call report</em><span>Pine Ridge unhappy about late deliveries.</span></div>
+<div class="mf"><em style="background:#3a1405;color:#FF6A00">Phones</em><span>14 calls unanswered. Voicemail on at 5:40.</span></div>
+<div class="mf"><em style="background:#3a1405;color:#FF6A00">Card</em><span>Card 4471 spent $2,380. Normal $400.</span></div>
+<div class="mf"><em style="background:#2b2a06;color:#E8D500">Vehicle</em><span>Van 2 fuel per mile up 38%.</span></div>
+</div>
+<figcaption><b>On vacation</b>Five minutes by the pool</figcaption></figure>
+<figure class="ph"><div class="scr"><div class="ntime">7:02</div><div class="ndate">Thursday</div>
+<div class="note2"><b><span>OWNER'S DASHBOARD</span><span>now</span></b><strong>Key customer alert.</strong> Lakeside Collision ordered once yesterday. Normally 6 a day.</div>
+<div class="note2"><b><span>OWNER'S DASHBOARD</span><span>2m</span></b><strong>New 1-star review</strong> on Google. Tap to approve the reply.</div></div>
+<figcaption><b>On the road</b>Alerts the moment it matters</figcaption></figure>
+</div>
+
+<div class="dw"><div>
+<ul>
+<li style="--c:#4C9AFF">Daily sales and gross profit, today against your normal</li>
+<li style="--c:#A77BFF">Margin by product line and by customer</li>
+<li style="--c:#FF6A00">Accounts receivable: what's out there to collect, and how old it is</li>
+<li style="--c:#B8F000">Open purchase orders and what's due in</li>
+<li style="--c:#4C9AFF">Sales velocity on the parts that matter</li>
+<li style="--c:#A77BFF">Vehicles: miles, fuel use and cost per route, flagged when something looks off</li>
+<li style="--c:#FF6A00">Company credit cards: daily spend against normal, with anything unusual flagged</li>
+<li style="--c:#B8F000">Safety: incidents, accidents and days since the last one, with open follow-ups</li>
+<li style="--c:#A77BFF">Online reviews: a new bad review reaches you within minutes</li>
+<li style="--c:#4C9AFF">Sales activity: calls made yesterday against normal, by salesperson</li>
+<li style="--c:#B8F000">Phones: calls that went unanswered, who took fewer calls than normal, and lines sent to voicemail before closing</li>
+<li style="--c:#FF6A00">Deliveries: stops made, late deliveries and how far off target, routes that left late or didn't run</li>
+<li style="--c:#FF6A00">Flags the moment something looks wrong</li>
+</ul>
+<div class="rule"><b>Watch the 20% that make up 80%.</b> We track the buying habits of your key customers. If an account that normally orders six times a day orders once yesterday, you hear about it that morning. Did something go wrong? Did we upset them? You get to ask before they're gone.</div>
+<div class="rule"><b>Hear it first, not last.</b> Owners are usually the last to learn a customer is unhappy, because nobody wants to deliver that news. AI reads every call report from the past week and puts any sign of an unhappy customer in front of you automatically.</div>
+</div>
+<div class="db" aria-label="Sample owner's dashboard">
+<div class="top"><b>Good morning. Here's yesterday.</b><span class="live">Live</span></div>
+<div class="kp">
+<div class="t"><small>Sales</small><b>$48,210</b><i class="up">▲ 6% vs. normal</i></div>
+<div class="t"><small>Gross profit</small><b>31.4%</b><i class="dn">▼ 0.8 pts</i></div>
+<div class="t"><small>To collect</small><b>$212k</b><i class="dn">$38k past 60 days</i></div>
+<div class="t"><small>Open POs</small><b>27</b><i class="up">$64k due this week</i></div>
+</div>
+<div class="row2">
+<div class="t"><h5>Flags</h5>
+<div class="flag"><em class="r">Key customer</em><span><strong style="color:#fff;font-weight:600">Lakeside Collision</strong> ordered once yesterday. Normally 6 a day.</span></div>
+<div class="flag"><em class="r">Call report</em><span>Two call reports this week mention late deliveries at Pine Ridge Auto Body.</span></div>
+<div class="flag"><em class="r">Review</em><span>New 1-star Google review 40 minutes ago. A reply is drafted for you to approve.</span></div>
+<div class="flag"><em class="r">Phones</em><span>14 calls went unanswered yesterday. Main line went to voicemail at 5:40, 20 minutes before closing.</span></div>
+<div class="flag"><em class="y">On hold</em><span>$6,200 of stock has sat on hold for 9+ days where customers can't buy it.</span></div>
+<div class="flag"><em class="y">Vehicle</em><span>Van 2 used 38% more fuel per mile than its normal. Check idling or a fuel card.</span></div>
+<div class="flag"><em class="r">Card spend</em><span>Card ending 4471 spent $2,380 yesterday. Normal is about $400 a day.</span></div>
+<div class="flag"><em class="y">Margin</em><span>Brake line margin fell to 19% this week, from 27%.</span></div>
+</div>
+<div class="t"><h5>Sales, last 14 days</h5>
+<svg viewBox="0 0 280 90" aria-hidden="true"><defs><linearGradient id="dbg" x1="0" x2="1"><stop offset="0" stop-color="#4C9AFF"/><stop offset=".5" stop-color="#A77BFF"/><stop offset="1" stop-color="#FF6A00"/></linearGradient></defs>
+<g fill="url(#dbg)"><rect x="2" y="38" width="14" height="52" rx="3"/><rect x="22" y="32" width="14" height="58" rx="3"/><rect x="42" y="29" width="14" height="61" rx="3"/><rect x="62" y="41" width="14" height="49" rx="3"/><rect x="82" y="35" width="14" height="55" rx="3"/><rect x="102" y="27" width="14" height="63" rx="3"/><rect x="122" y="30" width="14" height="60" rx="3"/><rect x="142" y="33" width="14" height="57" rx="3"/><rect x="162" y="26" width="14" height="64" rx="3"/><rect x="182" y="31" width="14" height="59" rx="3"/><rect x="202" y="24" width="14" height="66" rx="3"/><rect x="222" y="28" width="14" height="62" rx="3"/><rect x="242" y="22" width="14" height="68" rx="3"/><rect x="262" y="19" width="14" height="71" rx="3"/></g></svg>
+<h5 style="margin-top:10px">Sales calls yesterday</h5><div style="font-size:22px;font-weight:700;color:#fff">38 <span style="font-size:12px;font-weight:400;color:#FF6A00">▼ below normal of 45</span></div>
+<h5 style="margin-top:10px">Key customers, orders per day</h5>
+<div class="cust"><span class="h">Account</span><span class="h">Normal</span><span class="h">Yesterday</span>
+<span>Lakeside Collision</span><span>6</span><span class="dn">1 ▼</span>
+<span>North Shore Fleet</span><span>4</span><span class="up">5</span>
+<span>Pine Ridge Auto Body</span><span>3</span><span class="up">3</span></div>
+</div></div>
+<p class="samp" style="font-size:12px;color:var(--ash);margin:12px 0 0">Sample dashboard with made-up names and numbers.</p>
+</div></div>
+<div class="vs" role="table" aria-label="Spreadsheets and charts compared with the Henry AI dashboard"><div role="row"><span role="cell">Spreadsheets and charts</span><span role="cell">Henry AI dashboard</span></div><div role="row"><span role="cell">Charts you have to read</span><span role="cell">Plain-English alerts: “Smith Auto is down 30% this month”</span></div><div role="row"><span role="cell">You go looking</span><span role="cell">It comes to you, on your phone</span></div><div role="row"><span role="cell">Sales and accounting data</span><span role="cell">Plus phones, reviews, fuel and card spend</span></div><div role="row"><span role="cell">You build it, or hire IT</span><span role="cell">We build it and keep it running</span></div><div role="row"><span role="cell">Shows what happened</span><span role="cell">Says why, and what to do next</span></div></div>
+<div class="anyt"><h3>If you can name it, we can track it.</h3>
+<p>The sample above is one owner's version. Yours is built around what you care about, from your own systems, and it grows as you think of new things to watch.</p>
+<div class="chips"><span class="k">Cash vs. bills due</span><span>Daily sales</span><span>Gross profit</span><span>Margin by customer</span><span>AR aging</span><span>Open POs</span><span class="k">Key-customer habits</span><span class="k">New online reviews</span><span class="k">Stock on hold</span><span class="k">Card spend</span><span>Vehicle miles and fuel</span><span>Deliveries made</span><span class="k">Late deliveries</span><span>Routes that left late or didn't run</span><span class="k">Safety incidents</span><span>Overtime</span><span>Labor % of sales</span><span>Vendor price increases</span><span>New vendors added</span><span>Refunds, voids and discounts</span><span>Tax due dates</span><span>Insurance renewals</span><span class="k">Unhappy customers in call reports</span><span>Sales calls vs. normal</span><span class="k">Unanswered calls</span><span>Calls taken per person vs. normal</span><span>Voicemail on before closing</span><span>Lead response time</span><span>Quotes not followed up</span><span>Returns and credits</span><span>Warranty claims</span><span>Dead stock</span><span>Website orders</span><span>Who's out this week</span><span>Employee turnover</span><span>Job profitability</span><span class="more">+ whatever keeps you up at night</span></div></div>
+
+</div></section>
+
+<section id="process"><div class="w">
+<div class="head"><h2><span class="grad">How it works</span></h2><p>A fixed-scope engagement, start to finish in about a month.</p></div>
+<div class="steps">
+<div><small>Step one</small><h3>Intro call</h3><p>Your goals and what data you have. No cost, no pressure.</p></div>
+<div><small>Step two</small><h3>Data pull</h3><p>Invoice-level sales history from your system, plus short staff interviews.</p></div>
+<div><small>Step three</small><h3>Analysis</h3><p>AI review of every line, customer and channel, checked by a person who knows small business.</p></div>
+<div><small>Step four</small><h3>Plan</h3><p>Ranked opportunities, a 90-day roadmap and the Automation Map. Then you choose what to build.</p></div>
+</div></div></section>
+
+<section id="deliverables"><div class="w">
+<div class="head"><h2><span class="grad">What you get</span></h2></div>
+<div class="del">
+<div><h3>Owner's Dashboard</h3><p>Your whole company on your phone, 24/7: sales, gross profit, AR, open POs, margins and key-customer flags.</p></div>
+<div><h3>Ranked plan and 90-day roadmap</h3><p>Every opportunity scored on the same criteria, with the first three months laid out.</p></div>
+<div><h3>Automation Map</h3><p>Every manual bottleneck we found, the hours it costs, and the automation or agent that fixes it, ranked by payback.</p></div>
+<div><h3>AI playbook</h3><p>Which tools to use, who uses them and for what, plus the policy that keeps it safe.</p></div>
+</div></div></section>
+
+<section id="build"><div class="w">
+<div class="head"><h2><span class="grad">Automation and AI agents</span></h2>
+<p>Once you can see the business clearly, we put AI to work in it. Each build is a fixed price, built on your own accounts, so you own it.</p></div>
+<div class="build">
+<div><h3>Bottleneck automation</h3><p>The manual steps the evaluation flagged, such as order entry, reports and data between systems, done automatically.</p><div class="pr">from <strong>$2,500</strong></div><div class="unit">per workflow</div></div>
+<div><h3>Owner and manager AI assistant</h3><p>AI in your email and calendar that drafts replies, preps meetings and keeps follow-ups from slipping. Hours back every week.</p><div class="pr">from <strong>$1,500</strong></div><div class="unit">per person, setup and coaching</div></div>
+<div><h3>Collections agent</h3><p>Reminders and follow-ups on past-due accounts, in your voice. You approve every message before it goes out.</p><div class="pr">from <strong>$3,500</strong></div><div class="unit">setup, plus monthly plan</div></div>
+<div><h3>24/7 phone agent</h3><p>Answers after hours: order status, hours, messages and routing to the right person. No missed calls.</p><div class="pr">from <strong>$1,500</strong></div><div class="unit">setup, plus monthly plan</div></div>
+<div><h3>Reputation agent</h3><p>Watches Google, Facebook and Yelp around the clock. A bad review reaches your phone within minutes, with a reply drafted for you to approve.</p><div class="pr">Often paired with</div><div class="unit">the Owner's Dashboard</div></div>
+</div>
+<p class="lead">Every build starts from the evaluation, so we automate what actually pays. Custom agents are quoted once we know your business.</p>
+</div></section>
+
+<section id="run"><div class="w">
+<div class="head"><h2><span class="grad">Run and improve</span></h2>
+<p>AI isn't set and forget. A monthly plan keeps it working and keeps it getting better. Required for anything that talks to your customers.</p></div>
+<div class="run">
+<div>Monitoring and fixes</div><div>Monthly KPI review with you</div><div>Prompt and script tuning</div><div>One new automation each quarter</div>
+</div></div></section>
+
+<section id="about"><div class="w about">
+<img src="eye-big.png" alt="Henry AI Consulting eye icon">
+<div><h2><span class="grad">Matt Henry, Owner</span></h2>
+<p>Matt has spent years inside small businesses doing the work that moves numbers: product launches, pricing reviews, inventory analysis and business plans. Henry AI Consulting pairs that hands-on experience with today's AI tools so owners can see clearly and act fast.</p>
+<p class="note">Draft bio. Matt to edit.</p></div></div></section>
+
+<section id="contact"><div class="w">
+<div class="head"><h2><span class="grad">Let's look at your business</span></h2>
+<p>Tell us a little about your company and we'll set up a short intro call. No cost, no pressure.</p></div>
+<form id="f"><input id="nm" placeholder="Your name" required><input id="co" placeholder="Company"><input id="em" type="email" placeholder="Email" required><textarea id="ms" rows="4" placeholder="What would you like to figure out?"></textarea><button class="btn" type="submit">Send</button><div id="ok">Thanks. This preview doesn't send yet; the live site will.</div></form>
+<p class="note">Phone: 262-617-0762</p>
+</div></section>
+<footer><div class="w"><img src="eye-big.png" alt=""><span>© 2026 Henry AI Consulting. See what was invisible.</span></div></footer>
+<script>{
+const R=[['#4C9AFF','G','Goals','Owner interview on where you want to be in 1, 3 and 5 years'],['#8B3DFF','S','Sales and margin','Every product line, margin by line, and the customers behind each'],['#FF6A00','O','Operations','Locations, vehicles, delivery routes, staffing and daily workflows'],['#B8F200','M','Marketing and search','Google Business Profile, SEO, social, and AI-assistant visibility'],['#4C9AFF','A','AI readiness','Staff workflow audit, AI use-case map, and a plain-English AI policy'],['#8B3DFF','V','Vendors and costs','Vendor invoices against agreed pricing, duplicate charges and freight'],['#FF6A00','K','Baseline KPIs','The few numbers that tell you each month if the plan is working']];
+document.getElementById('rows').innerHTML=R.map(r=>`<div class="row"><i style="background:${r[0]}">${r[1]}</i><div><b>${r[2]}</b><span>${r[3]}</span></div><kbd>Included</kbd></div>`).join('');
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
+const cv=document.getElementById('rain'),eye=document.getElementById('eye'),x=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=matchMedia('(max-width:820px)');
+let W,H,ox,oy,cx,cy,S,fs,cols=[],T={l:0,t:0,r:0,b:0},th=0,dir=0;const ht=document.querySelector('.ht');
+const HALF=.27,AMP=.16;let NET=[],NL=[];
+function net(){NET=[];NL=[];const n=Math.round(W*H/9000);for(let i=0;i<n;i++){const px=Math.random()**1.3*W*.62,py=Math.random()*H;const r=Math.random();NET.push({x:px,y:py,c:r<.1?'#B8F200':r<.17?'#FF5E00':'#8fb4ff',s:.8+Math.random()*1.8,p:Math.random()*6.3})}
+ NET.forEach((a,i)=>{NET.map((b,j)=>[Math.hypot(a.x-b.x,a.y-b.y),j]).filter(d=>d[1]>i).sort((p,q)=>p[0]-q[0]).slice(0,2).forEach(([d,j])=>{if(d<W*.12)NL.push([a,NET[j],d])})})}
+function drawNet(t){x.save();x.lineWidth=1;for(const [a,b,d] of NL){x.globalAlpha=.16*(1-d/(W*.12))+.04;x.strokeStyle='#8fb4ff';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+ for(const p of NET){x.globalAlpha=.35+.25*Math.sin(t/900+p.p);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill()}x.restore()}
+const dim=(px,py)=>{const dx=Math.max(T.l-px,0,px-T.r),dy=Math.max(T.t-py,0,py-T.b),d=Math.hypot(dx,dy);return d>60?1:.35+.65*d/60};
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+ const e=eye.getBoundingClientRect(),q=ht.getBoundingClientRect();T={l:q.left-r.left-10,t:q.top-r.top-10,r:q.right-r.left+10,b:q.bottom-r.top+10};
+ cx=e.left-r.left+e.width/2;cy=e.top-r.top+e.height/2;S=eye.offsetHeight;fs=Math.max(9,Math.round(H/48));
+ net();cols=[];for(let c=cx+S*.2;c<W+fs;c+=fs*.75)for(let d=0;d<3;d++)cols.push({x:c,y:Math.random()*H*1.6,v:.4+Math.random()*1.1,t:[]})}
+const ro=new ResizeObserver(()=>{size();still&&frame()});ro.observe(cv);eye.addEventListener('load',()=>{size();still&&frame()});size();
+function aim(t){th=still?0:Math.sin(t/2000)*AMP;eye.style.transform=(mob.matches?'':'translateY(-50%) ')+`rotate(${th}rad)`;
+ const px=.229*S,py=-.065*S,c=Math.cos(th),s=Math.sin(th);ox=cx+px*c-py*s;oy=cy+px*s+py*c;dir=th*1.6+.04}
+function ray(a){const L=Math.hypot(W,H)*1.5;return[ox+Math.cos(a)*L,oy+Math.sin(a)*L]}
+function cone(){const p=ray(dir-HALF),q=ray(dir+HALF);x.beginPath();x.moveTo(ox,oy);x.lineTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.closePath()}
+function pick(){const r=Math.random();return r<.08?'#FF5E00':r<.2?'#B8F200':'#57a8ff'}
+function frame(t=0){
+ if(!W){requestAnimationFrame(frame);return}
+ aim(t);x.clearRect(0,0,W,H);drawNet(still?0:t);
+ x.save();cone();
+ const g2=ray(dir),gr=x.createLinearGradient(ox,oy,ox+(g2[0]-ox)*.45,oy+(g2[1]-oy)*.45);gr.addColorStop(0,'#4C9AFFaa');gr.addColorStop(.35,'#2F80ED44');gr.addColorStop(1,'#2F80ED14');x.fillStyle=gr;x.fill();x.clip();
+ x.font=`500 ${fs}px Inter,monospace`;x.textAlign='center';
+ for(const c of cols){
+  if(!still){c.y+=c.v*fs*.18;if(c.y-fs*34>H){c.y=-Math.random()*H*.5;c.v=.4+Math.random()*1.1}}
+  const fade=Math.min(1,Math.max(0,(c.x-ox)/(W*.12)));
+  for(let k=0;k<34;k++){const y=c.y-k*fs;if(y<-fs||y>H+fs)continue;
+   if(!c.t[k]||Math.random()<.02)c.t[k]=[Math.random()<.5?'0':'1',pick()];
+   x.globalAlpha=(k?Math.max(0,.9-k/34):1)*fade*dim(c.x,y);x.fillStyle=k?c.t[k][1]:'#ffffff';x.fillText(c.t[k][0],c.x,y)}
+ }
+ x.restore();
+ x.save();x.globalAlpha=1;x.strokeStyle='#7db8ffcc';x.lineWidth=1.5;x.shadowColor='#4C9AFF';x.shadowBlur=12;x.beginPath();
+ for(const a of[dir-HALF,dir+HALF]){const p=ray(a);x.moveTo(ox,oy);x.lineTo(p[0],p[1])}x.stroke();x.restore();
+ if(!still)requestAnimationFrame(frame)}
+if(still)for(const c of cols)c.y=Math.random()*H*1.4;
+frame();
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script>{
+const N={ven:[90,90,'Vendors','40 suppliers'],pur:[260,90,'Purchasing','POs and reorders'],
+ap:[260,230,'Vendor bills','invoice matching',9,'Vendor double billing','The same shipment billed twice, more than once a year. Bills are matched to POs by hand.','A matching agent checks every bill against the PO and receiving, and holds mismatches for your approval.'],
+rec:[430,90,'Receiving','dock check-in'],
+bin:[600,90,'Warehouse bins','min / max',7,'Stockouts on fast movers','Hundreds of items hit zero several times a year because bin min and max were set years ago.','Min and max recalculated monthly from real sales, with reorder alerts.'],
+ph:[430,260,'Phone orders','counter calls',18,'Phones ring out','About 30% of calls at lunch and after hours go unanswered. Staff stop working to answer basic questions.','A 24/7 phone agent handles hours, order status and messages, and routes the rest to staff.'],
+cnt:[600,260,'Counter & online','sales entry'],
+mar:[770,260,'Pricing & margin','by customer',4,'Low-margin accounts','A few big accounts buy at under 12% margin on pricing nobody has reviewed.','A margin watch flags any customer or line below target every week.'],
+del:[770,90,'Delivery','routes'],cus:[910,175,'Customers','accounts'],inv:[600,430,'Invoicing','statements'],
+ar:[430,430,'Collections','past-due follow-up',12,'Slow collections','A large balance is past 60 days. Reminders go out when someone remembers.','A collections agent drafts reminders by account history. Staff approve before anything is sent.'],
+own:[160,430,'Owner & managers','email, calendar, reports',10,'Owner buried in the inbox','Two hours a day sorting email and building reports by hand.','An AI assistant triages the inbox, drafts replies and delivers a daily dashboard brief.'],
+cash:[260,530,'Cash','bank']};
+const E=[['ven','pur'],['pur','rec'],['ven','ap'],['rec','bin'],['bin','cnt'],['ph','cnt'],['cnt','del'],['del','cus'],['cus','ph'],['cnt','mar'],['mar','cus'],['cnt','inv'],['inv','ar'],['ar','cash'],['ap','cash'],['own','ar'],['own','pur'],['own','ph']];
+const S=[['ven','pur','rec'],['bin'],['ap','cash'],['ph'],['cnt','cus','del'],['mar'],['inv','ar'],['own']];
+const svg=document.getElementById('amsvg'),ns='http://www.w3.org/2000/svg',W=150,H=50,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mk=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const gE=mk('g',{}),gF=mk('g',{}),gH=mk('g',{}),gN=mk('g',{});svg.append(gE,gF,gH,gN);
+const el={},ed=[];
+for(const[a,b]of E){const[x1,y1]=N[a],[x2,y2]=N[b],mx=(x1+x2)/2,d=`M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
+ const p=mk('path',{d,class:'e'+(N[a][4]||N[b][4]?' hot':'')});gE.append(p);p.style.setProperty('--l',p.getTotalLength()||400);
+ const f=mk('path',{d,class:'flow'});gF.append(f);ed.push({a,b,p,f})}
+for(const k in N){const[x,y,t,s,h]=N[k],g=mk('g',{class:'n',tabindex:0,role:'button','aria-label':t});
+ if(h){const c=mk('circle',{cx:x,cy:y,r:0,class:'halo'});c.style.setProperty('--r0',H/2+'px');c.style.setProperty('--r1',H/2+h*1.6+20+'px');gH.append(c);el[k+'h']=c}
+ g.append(mk('rect',{x:x-W/2,y:y-H/2,width:W,height:H,rx:12}));const a=mk('text',{x,y:y-3});a.textContent=t;const b=mk('text',{x,y:y+14,class:'s'});b.textContent=h?h+' hrs/wk lost':s;g.append(a,b);
+ g.addEventListener('click',()=>show(k));g.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();show(k)}});gN.append(g);el[k]=g}
+const tot=document.getElementById('amtot'),bars=document.getElementById('ambars'),det=document.getElementById('amdet');
+let on=new Set(),timers=[];
+function refresh(){let t=0,rows=[];for(const k of on){const h=N[k][4];if(h){t+=h;rows.push([N[k][2],h])}}
+ tot.innerHTML=t+' <small>hrs/week</small>';rows.sort((a,b)=>b[1]-a[1]);bars.innerHTML=rows.map(([n,h])=>`<div><span>${n}</span><i style="width:${h*5}%"></i>${h}</div>`).join('');
+ for(const e of ed){const v=on.has(e.a)&&on.has(e.b);e.p.classList.toggle('on',v);e.f.classList.toggle('on',v&&!RM)}}
+function add(i){for(const k of S[i]){on.add(k);el[k].classList.add('on',N[k][4]?'hot':'ok');if(el[k+'h'])el[k+'h'].classList.add(RM?'st':'on')}refresh()}
+function show(k){if(!on.has(k))return;for(const j in N)el[j].classList.toggle('sel',j==k);const[,,t,s,h,iss,txt,fix]=N[k];
+ det.innerHTML=h?`<span class="pill">Bottleneck · ${h} hrs/week</span><h4>${iss}</h4><p style="margin:0 0 8px;font-size:14px;color:var(--body)">${txt}</p><p class="fix" style="margin:0;font-size:14px"><b>Fix:</b> ${fix}</p>`:`<h4>${t}</h4><p style="margin:0;color:var(--mute);font-size:14px">${s}. No bottleneck found here.</p>`}
+function reset(){timers.forEach(clearTimeout);timers=[];on.clear();for(const k in N){el[k].classList.remove('on','hot','ok','sel');if(el[k+'h'])el[k+'h'].classList.remove('on','st')}refresh()}
+function play(){reset();S.forEach((_,i)=>timers.push(setTimeout(()=>add(i),300+i*1100)));timers.push(setTimeout(()=>show('ph'),300+S.length*1100))}
+function all(){reset();S.forEach((_,i)=>add(i));show('ph')}
+document.getElementById('amplay').onclick=play;document.getElementById('amall').onclick=all;
+addEventListener('beforeprint',all);
+if(RM)all();else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();play()}},{threshold:.3});io.observe(svg)}
+}</script>
+<script>{
+const P=["A vendor billing you twice, and nobody catches it.","One of your top customers quietly ordering 15% less.","A new customer asked for a credit application last week. Nobody wrote back.","A one-star Google review you never saw.","Calls rolling to voicemail at 5:50 when you close at 6.","An unhappy customer you hear about last.","A product that keeps running out because the max was never set right.","A customer you lose money on with every order.","Invoices sitting 90 days unpaid.","A salesperson making 10% fewer calls than last month, and nobody noticed.","A driver burning fuel on a route that makes no money.","Dead stock collecting dust while cash runs short.","Your vendor raised prices in March. You still haven't.","A company card charge nobody can explain.","Three of your key managers on vacation the same week. You found out Monday morning.","Hours a week spent copying numbers from one system into another.","An inbox that runs your day instead of you."];
+document.querySelector('.rotlist').innerHTML=P.slice(0,5).map(t=>`<li>${t}</li>`).join('');
+const el=document.getElementById('rotl');let i=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{el.classList.add('out');setTimeout(()=>{i=(i+1)%P.length;el.textContent=P[i];el.classList.remove("out")},500)},3600);
+}</script>
+</body></html>
