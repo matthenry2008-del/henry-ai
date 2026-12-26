@@ -439,7 +439,7 @@ document.getElementById('rows').innerHTML=R.map(r=>`<div class="row"><i style="b
 // Paste the form service address here. Until it is set, the form stays hidden and visitors get call and text buttons.
 const FORM_URL='';
 // Paste the Google Calendar booking page link here. Until it is set, every "Book a call" button goes to the contact section.
-const BOOKING_URL='';
+const BOOKING_URL='https://calendar.app.google/X6uhC546tU154FaW8';
 if(BOOKING_URL){document.querySelectorAll('[data-book]').forEach(a=>{a.href=BOOKING_URL;a.target='_blank';a.rel='noopener'});
  document.getElementById('pick').hidden=false;document.querySelector('.call a[href^="tel:"]').classList.add('o')}
 const form=document.getElementById('f'),ok=document.getElementById('ok');
