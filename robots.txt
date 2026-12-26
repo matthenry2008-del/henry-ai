@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://henryaiconsulting.com/sitemap.xml
+Sitemap: https://henryaiconsulting.ai/sitemap.xml
