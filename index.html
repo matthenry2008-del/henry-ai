@@ -252,7 +252,7 @@ form[hidden]{display:none}label{font-size:14px;color:var(--body);margin-bottom:-
  .e3{--e:min(64vw,300px)}.hero.e3{padding-top:calc(var(--e) + 60px)}.e3 #eye,.e3 #eye3{left:50%;top:calc(var(--e)*.5 + 34px)}}
 @media print{.hero.e3{padding-top:0}.hero.e3 #eye3{position:static;transform:none;width:2.6in;height:2.6in}.hero.e3 #eye{display:none}}
 </style></head><body>
-<nav><div class="w"><div class="llogo" data-eye><canvas aria-hidden="true"></canvas><svg viewBox="6 6 470 188" role="img" aria-label="Henry AI Consulting. See what was invisible."><defs><linearGradient id="lgg" x1="18" x2="276" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4C9AFF"/><stop offset="0.15" stop-color="#4C9AFF"/><stop offset="0.38" stop-color="#A77BFF"/><stop offset="0.68" stop-color="#FF6A00"/><stop offset="1" stop-color="#B8F000"/></linearGradient></defs><g transform="translate(196 30)"><text x="16" y="56" font-family="Montserrat,Inter,sans-serif" font-weight="700" font-size="50" letter-spacing="7" fill="#B8F000">HENRY</text><text x="18" y="92" font-family="Montserrat,Inter,sans-serif" font-weight="700" font-size="23" letter-spacing="6.2" fill="url(#lgg)">AI CONSULTING</text><rect x="18" y="107" width="258" height="4" rx="2" fill="url(#lgg)"/><text x="18" y="138" font-family="Inter,sans-serif" font-style="italic" font-weight="700" font-size="18" fill="#B8F000">See what was <tspan fill="#FF6A00">invisible.</tspan></text></g></svg><img data-src="logo.webp" alt="Henry AI Consulting" hidden></div><div class="l"><a href="#evaluation">See</a><a href="#amap">Map</a><a href="#dash">Dashboard</a><a href="#build">Build</a><a href="#run">Run</a><a href="#about">About</a><a class="btn" href="#contact">Book a call</a><button id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="Menu"><i></i><i></i><i></i></button></div></div>
+<nav><div class="w"><div class="llogo" data-eye><canvas aria-hidden="true"></canvas><svg viewBox="6 6 470 188" role="img" aria-label="Henry AI Consulting. See what was invisible."><defs><linearGradient id="lgg" x1="18" x2="276" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4C9AFF"/><stop offset="0.15" stop-color="#4C9AFF"/><stop offset="0.38" stop-color="#A77BFF"/><stop offset="0.68" stop-color="#FF6A00"/><stop offset="1" stop-color="#B8F000"/></linearGradient></defs><g transform="translate(196 30)"><text x="16" y="56" font-family="Montserrat,Inter,sans-serif" font-weight="700" font-size="50" letter-spacing="7" fill="#B8F000">HENRY</text><text x="18" y="92" font-family="Montserrat,Inter,sans-serif" font-weight="700" font-size="23" letter-spacing="6.2" fill="url(#lgg)">AI CONSULTING</text><rect x="18" y="107" width="258" height="4" rx="2" fill="url(#lgg)"/><text x="18" y="138" font-family="Inter,sans-serif" font-style="italic" font-weight="700" font-size="18" fill="#B8F000">See what was <tspan fill="#FF6A00">invisible.</tspan></text></g></svg><img data-src="logo.webp" alt="Henry AI Consulting" hidden></div><div class="l"><a href="#evaluation">See</a><a href="#amap">Map</a><a href="#dash">Dashboard</a><a href="#build">Build</a><a href="#run">Run</a><a href="#about">About</a><a class="btn" data-book href="#contact">Book a call</a><button id="mb" type="button" aria-expanded="false" aria-controls="mm" aria-label="Menu"><i></i><i></i><i></i></button></div></div>
 <div id="mm" hidden><a href="#evaluation">See: the evaluation</a><a href="#amap">Automation Map</a><a href="#dash">Owner's Dashboard</a><a href="#build">Build: automations and agents</a><a href="#run">Run and improve</a><a href="#about">About</a></div></nav>
 <header class="hero"><canvas id="rain" aria-hidden="true"></canvas><div id="eyeglow" aria-hidden="true"></div><canvas id="eye3" role="img" aria-label="The Henry AI Consulting eye, a glass globe of connected points, looking across a stream of data"></canvas><img id="eye" data-src="eye-turned.webp" width="800" height="800" alt="">
 <div class="ht">
@@ -261,7 +261,7 @@ form[hidden]{display:none}label{font-size:14px;color:var(--body);margin-bottom:-
 <div class="rot" aria-live="off"><span id="rotl">A vendor billing you twice, and nobody catches it.</span></div>
 <ul class="rotlist"></ul>
 <div class="turn">Problems like these hide in your sales, invoices, emails and phone records. <span>We find them. You get a plan to fix them.</span></div>
-<div class="cta"><a class="btn" href="#contact">Book an intro call</a><a class="btn o" href="#path">See how it works</a></div>
+<div class="cta"><a class="btn" data-book href="#contact">Book an intro call</a><a class="btn o" href="#path">See how it works</a></div>
 </div></header>
 <div class="bar"></div>
 
@@ -423,7 +423,7 @@ form[hidden]{display:none}label{font-size:14px;color:var(--body);margin-bottom:-
 <section id="contact"><div class="w">
 <div class="head"><h2><span class="grad">Let's look at your business</span></h2>
 <p>Tell us a little about your company and we'll set up a short intro call. No cost, no pressure.</p></div>
-<p class="ponly" style="display:none;color:#fff;font-weight:600">Call or text 262-555-0100</p><div class="cta call"><a class="btn" href="tel:+12625550100">Call 262-555-0100</a><a class="btn o" href="sms:+12625550100">Send a text</a></div>
+<p class="ponly" style="display:none;color:#fff;font-weight:600">Call or text 262-555-0100</p><div class="cta call"><a class="btn" id="pick" data-book href="#contact" hidden>Pick a time</a><a class="btn" href="tel:+12625550100">Call 262-555-0100</a><a class="btn o" href="sms:+12625550100">Send a text</a></div>
 <form id="f" hidden>
 <label for="nm">Your name</label><input id="nm" name="name" autocomplete="name" required>
 <label for="co">Company</label><input id="co" name="company" autocomplete="organization">
@@ -438,6 +438,10 @@ const R=[['#4C9AFF','G','Goals','Owner interview on where you want to be in 1, 3
 document.getElementById('rows').innerHTML=R.map(r=>`<div class="row"><i style="background:${r[0]}">${r[1]}</i><div><b>${r[2]}</b><span>${r[3]}</span></div><kbd>Included</kbd></div>`).join('');
 // Paste the form service address here. Until it is set, the form stays hidden and visitors get call and text buttons.
 const FORM_URL='';
+// Paste the Google Calendar booking page link here. Until it is set, every "Book a call" button goes to the contact section.
+const BOOKING_URL='';
+if(BOOKING_URL){document.querySelectorAll('[data-book]').forEach(a=>{a.href=BOOKING_URL;a.target='_blank';a.rel='noopener'});
+ document.getElementById('pick').hidden=false;document.querySelector('.call a[href^="tel:"]').classList.add('o')}
 const form=document.getElementById('f'),ok=document.getElementById('ok');
 if(FORM_URL)form.hidden=false;
 form.addEventListener('submit',async e=>{e.preventDefault();const b=form.querySelector('button');b.disabled=true;ok.style.display='block';ok.textContent='Sending...';
