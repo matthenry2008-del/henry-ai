@@ -98,7 +98,13 @@ html{scroll-padding-top:140px}
 .lead{margin-top:28px;color:var(--body)}
 .run{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:40px}
 .run>div{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--surf);color:var(--body)}
-@media print{.path div,.build div,.run>div{break-inside:avoid}}
+.path>div{display:flex;flex-direction:column;border-top:3px solid var(--c)}
+.path .stp{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}.path .stp b{color:var(--c);margin:0}.path .stp small{font-size:13px;font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:9999px;padding:2px 10px}
+.path p{color:var(--body)}.path h4{margin:20px 0 8px;font-size:13px;font-weight:600;color:var(--mute)}
+.path ul{list-style:none;margin:0 0 20px;padding:0;color:var(--ink);flex:1}.path li{position:relative;padding-left:18px;margin-bottom:6px;line-height:1.45}.path li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.path a{color:var(--c);font-size:14px;font-weight:600;text-decoration:none}.path a:hover{text-decoration:underline}
+@media(min-width:761px) and (max-width:860px){.path{grid-template-columns:1fr}}
+@media print{.path>div,.build div,.run>div{break-inside:avoid}}
 
 #amap .mapw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin-top:32px}
 @media(max-width:900px){#amap .mapw{grid-template-columns:minmax(0,1fr)}}
@@ -266,11 +272,11 @@ form[hidden]{display:none}label{font-size:14px;color:var(--body);margin-bottom:-
 
 <section id="path"><div class="w">
 <div class="head"><h2><span class="grad">See. Build. Run.</span></h2>
-<p>Most AI projects fail because they automate the wrong thing. We look at the whole business first, so every build pays for itself.</p></div>
+<p>Three steps, in order. We look at your whole business first, so we automate the right things.</p></div>
 <div class="path">
-<div><b style="color:#4C9AFF">See</b><h3>The AI Business Evaluation</h3><p>Every product line, customer, vendor and workflow, read by AI and checked by a person. You get a ranked plan and an Automation Map.</p></div>
-<div><b style="color:#FF6A00">Build</b><h3>Automations and AI agents</h3><p>Fixed-price builds that take work off your plate: collections, inbox and calendar, phones, and the manual steps that slow you down.</p></div>
-<div><b style="color:#B8F000">Run</b><h3>Run and improve</h3><p>A monthly plan that keeps everything working, measures the results and adds the next automation.</p></div>
+<div style="--c:#4C9AFF"><div class="stp"><b>See</b><small>Step 1</small></div><h3>We study your business</h3><p>AI reads every product line, customer, vendor and workflow. A person checks what it finds.</p><h4>You get</h4><ul><li>A ranked plan of what to fix</li><li>An Automation Map of how your business runs</li></ul><a href="#evaluation">About the evaluation <span aria-hidden="true">&rarr;</span></a></div>
+<div style="--c:#FF6A00"><div class="stp"><b>Build</b><small>Step 2</small></div><h3>We build the fixes</h3><p>Automations and AI agents that take work off your plate, each at a fixed price.</p><h4>For example</h4><ul><li>Collecting overdue invoices</li><li>Managing your inbox and calendar</li><li>Answering your phones</li></ul><a href="#build">See what we build <span aria-hidden="true">&rarr;</span></a></div>
+<div style="--c:#B8F000"><div class="stp"><b>Run</b><small>Step 3</small></div><h3>We keep it working</h3><p>One monthly plan looks after what we built.</p><h4>Each month we</h4><ul><li>Keep everything running</li><li>Measure the results</li><li>Add the next automation</li></ul><a href="#run">About the monthly plan <span aria-hidden="true">&rarr;</span></a></div>
 </div></div></section>
 
 <section id="evaluation"><div class="w">
