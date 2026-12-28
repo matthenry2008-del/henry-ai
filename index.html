@@ -191,6 +191,10 @@ form[hidden]{display:none}label{font-size:14px;color:var(--body);margin-bottom:-
  .path,.tl4,.del,.build,.run{margin-top:28px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.build>div,.run>div{border-top:8px solid var(--c)}
+.run{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.run h3{font-size:19px;margin:0 0 8px}.run p{color:var(--mute);margin:0}
+@media(max-width:980px){.run{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.run{grid-template-columns:minmax(0,1fr)}}
 @page{size:8.55in 11.05in;margin:.525in;background:#07080a}
 @media print{nav,#mb,#mm{display:none!important}.grad{color:#4C9AFF;-webkit-text-fill-color:#4C9AFF;background:none}#eyeglow{display:none}
  .hero{min-height:0;flex-direction:column;align-items:flex-start}#eye{position:static;height:2.6in;transform:none!important}.ht{width:100%;padding:12px 0}
@@ -245,7 +249,8 @@ form[hidden]{display:none}label{font-size:14px;color:var(--body);margin-bottom:-
 <li><b>Your first dashboard</b><span>Everything we evaluated, on one screen. You&rsquo;ll see things a spreadsheet hides.</span></li>
 <li><b>Your top 3 fixes</b><span>Each with an estimate of the money or hours at stake.</span></li>
 <li><b>An Automation Map</b><span>One page showing how work moves and where it gets stuck.</span></li>
-<li><b>A 90-day plan</b><span>Who does what, what it costs and what to expect.</span></li></ol>
+<li><b>A 90-day plan</b><span>Who does what, what it costs and what to expect.</span></li>
+<li><b>An AI playbook</b><span>Which tools to use, who uses them, and the rules that keep it safe.</span></li></ol>
 <p><b>Your time:</b> a few conversations with you and your team, and access to your reports.</p></aside></div>
 </div></section>
 
@@ -316,34 +321,29 @@ form[hidden]{display:none}label{font-size:14px;color:var(--body);margin-bottom:-
 <div class="tlf"><p>Claude is the AI we use. The subscription is billed to you, and we confirm the cost in advance.</p><a class="btn" href="#contact">Book a meeting</a></div>
 </div></section>
 
-<section id="deliverables"><div class="w">
-<div class="head"><h2><span class="grad">What you get</span></h2></div>
-<div class="del">
-<div><h3>Your first dashboard</h3><p>Everything we evaluated, on one screen. From there, we can build a live one with the alerts you choose.</p></div>
-<div><h3>Ranked plan and 90-day roadmap</h3><p>Every opportunity scored on the same criteria, with the first three months laid out.</p></div>
-<div><h3>Automation Map</h3><p>Every manual bottleneck we found, the hours it costs, and the automation or agent that fixes it, ranked by payback.</p></div>
-<div><h3>AI playbook</h3><p>Which tools to use, who uses them and for what, plus the policy that keeps it safe.</p></div>
-</div></div></section>
 
 <section id="build"><div class="w">
 <div class="head"><h2><span class="grad">Automation and AI agents</span></h2>
-<p>Once you can see the business clearly, we put AI to work in it. Each build is a fixed price, built on your own accounts, so you own it.</p></div>
+<p>Once you can see the problems, we put AI to work on them. Each build is a fixed price and runs on your own accounts, so you own it.</p></div>
 <div class="build">
-<div><h3>Live dashboard</h3><p>Your numbers, red flags and alerts, built around what you want to see and who should hear about it.</p><div class="pr">Fixed price</div><div class="unit">set after the evaluation</div></div>
-<div><h3>Bottleneck automation</h3><p>The manual steps the evaluation flagged, such as order entry, reports and data between systems, done automatically.</p><div class="pr">from <strong>$2,500</strong></div><div class="unit">per workflow</div></div>
-<div><h3>Owner and manager AI assistant</h3><p>AI in your email and calendar that drafts replies, preps meetings and keeps follow-ups from slipping. Hours back every week.</p><div class="pr">from <strong>$1,500</strong></div><div class="unit">per person, setup and coaching</div></div>
-<div><h3>Collections agent</h3><p>Reminders and follow-ups on past-due accounts, in your voice. You approve every message before it goes out.</p><div class="pr">from <strong>$3,500</strong></div><div class="unit">setup, plus monthly plan</div></div>
-<div><h3>24/7 phone agent</h3><p>Answers after hours: order status, hours, messages and routing to the right person. No missed calls.</p><div class="pr">from <strong>$1,500</strong></div><div class="unit">setup, plus monthly plan</div></div>
-<div><h3>Reputation agent</h3><p>Watches Google, Facebook and Yelp around the clock. A bad review reaches your phone within minutes, with a reply drafted for you to approve.</p><div class="pr">Often paired with</div><div class="unit">a live dashboard</div></div>
+<div style="--c:#4C9AFF"><h3>Live dashboard</h3><p>Your numbers, red flags and alerts, set up around what you want to see and who should hear about it.</p><div class="pr">Fixed price in your proposal</div></div>
+<div style="--c:#8B3DFF"><h3>Task automation</h3><p>Manual work such as order entry, reports and moving data between systems, done automatically.</p><div class="pr">Fixed price in your proposal</div></div>
+<div style="--c:#FF6A00"><h3>Assistant for owners and managers</h3><p>AI in your email and calendar that drafts replies, prepares you for meetings and tracks follow-ups.</p><div class="pr">Fixed price in your proposal</div></div>
+<div style="--c:#B8F200"><h3>Collections agent</h3><p>Writes reminders on past-due accounts in your voice. You approve every message before it goes out.</p><div class="pr">Fixed price in your proposal</div><div class="unit">plus a paid monthly plan</div></div>
+<div style="--c:#4C9AFF"><h3>After-hours phone agent</h3><p>Answers when you&rsquo;re closed: order status and hours, takes messages and passes calls to the right person.</p><div class="pr">Fixed price in your proposal</div><div class="unit">plus a paid monthly plan</div></div>
+<div style="--c:#8B3DFF"><h3>Review monitor</h3><p>Watches Google, Facebook and Yelp. When a bad review appears, you get an alert and a drafted reply to approve.</p><div class="pr">Fixed price in your proposal</div></div>
 </div>
-<p class="lead">Every build starts from the evaluation, so we automate your highest-ROI work first, the fixes that pay for themselves fastest. Custom agents are priced after the evaluation, once we know how your business runs.</p>
+<p class="lead">Most builds start with the evaluation, so the work with the biggest payoff comes first. Need something else? We price custom agents after the evaluation.</p>
 </div></section>
 
 <section id="run"><div class="w">
 <div class="head"><h2><span class="grad">Run and improve</span></h2>
-<p>AI isn't set and forget. A monthly plan keeps it working and keeps it getting better. Required for anything that talks to your customers.</p></div>
+<p>AI needs looking after. A paid monthly plan keeps it working and improving. It&rsquo;s required for anything that talks to your customers.</p></div>
 <div class="run">
-<div>Monitoring and fixes</div><div>Monthly KPI review with you</div><div>Prompt and script tuning</div><div>One new automation each quarter</div>
+<div style="--c:#4C9AFF"><h3>Monitoring and support</h3><p>We keep it running smoothly and adjust it when your systems or software change.</p></div>
+<div style="--c:#8B3DFF"><h3>Monthly review</h3><p>We go over your key numbers with you and decide what to change.</p></div>
+<div style="--c:#FF6A00"><h3>Tuning</h3><p>We adjust how your agents write and answer as your business changes.</p></div>
+<div style="--c:#B8F200"><h3>Something new each quarter</h3><p>One more automation every three months.</p></div>
 </div></div></section>
 
 <section id="about"><div class="w about">
