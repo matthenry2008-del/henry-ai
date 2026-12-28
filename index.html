@@ -106,37 +106,26 @@ html{scroll-padding-top:140px}
 @media(min-width:761px) and (max-width:860px){.path{grid-template-columns:1fr}}
 @media print{.path>div,.build div,.run>div{break-inside:avoid}}
 
-#amap .mapw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin-top:32px}
-@media(max-width:900px){#amap .mapw{grid-template-columns:minmax(0,1fr)}}
-#amap .mbox{background:radial-gradient(circle at 30% 20%,#0c1630,var(--canvas) 70%);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-#amap svg{display:block;width:100%;height:auto}
-#amap .n rect{fill:#0d1424;stroke:#2a3858;stroke-width:1.5}
-#amap .n text{fill:var(--ink);font:600 13px Inter,sans-serif;text-anchor:middle}
-#amap .n .s{fill:var(--mute);font:400 11px Inter,sans-serif}
-#amap .n{opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .6s,transform .6s;transform:scale(.7);cursor:pointer}
-#amap .n.on{opacity:1;transform:scale(1)}
-#amap .n.ok rect{stroke:#2F80ED}#amap .n.hot rect{stroke:#FF6A00;stroke-width:2.5}#amap .n.sel rect{fill:#1a1430}
-#amap .e{fill:none;stroke:#2F80ED;stroke-width:2;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 1s;opacity:.7}
-#amap .e.on{stroke-dashoffset:0}#amap .e.hot{stroke:#FF6A00}
-#amap .flow{fill:none;stroke:#B8F000;stroke-width:2.5;stroke-dasharray:2 18;opacity:0;animation:amfl 1.2s linear infinite}
-#amap .flow.on{opacity:.8}
-@keyframes amfl{to{stroke-dashoffset:-20}}
-#amap .halo{fill:#FF6A00;opacity:0}#amap .halo.on{animation:ampu 1.8s ease-out infinite}
-#amap .halo.st{opacity:.18;r:var(--r1)}
-@keyframes ampu{0%{opacity:.55;r:var(--r0)}100%{opacity:0;r:var(--r1)}}
-#amap .side{display:grid;gap:12px;align-content:start}
-#amap .cd{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px}
-#amap .cd h4{font-size:15px;font-weight:700;margin:0 0 8px;color:#fff}
-#amap .big{font-size:34px;font-weight:800;line-height:1;color:#FF6A00}#amap .big small{font-size:14px;font-weight:600;color:var(--mute)}
-#amap .bars div{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0;color:var(--body)}
-#amap .bars i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#FF6A00,#B8F000)}
-#amap .bars span{width:110px;flex:none;color:var(--mute)}
-#amap .pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:#2a1606;color:#FF6A00;margin-bottom:6px}
-#amap .fix{color:#B8F000}
-#amap .ctl{display:flex;gap:10px;margin-top:20px}
-#amap .ctl button{font:600 14px Inter,sans-serif;height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer}
+#amap .sum{margin:32px 0 16px;font-size:clamp(20px,2.4vw,26px);font-weight:700;line-height:1.3;color:#fff}#amap .sum b{color:#FF6A00}
+#amap .map{border:1px solid var(--line);border-radius:16px;padding:8px 20px 20px;background:radial-gradient(circle at 20% 0,#0c1630,var(--canvas) 70%)}
+#amap h3{font-size:15px;font-weight:600;color:var(--mute);margin:16px 0 10px}
+#amap ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+#amap li{position:relative;display:flex}
+#amap li+li::before{content:"";position:absolute;left:-17px;top:50%;width:7px;height:7px;margin-top:-4px;border-top:2px solid #4C9AFF;border-right:2px solid #4C9AFF;transform:rotate(45deg)}
+#amap .st{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:96px;padding:12px 14px;border-radius:12px;border:1px solid #2a3858;background:#0d1424;color:#fff;font:600 16px/1.3 Inter,sans-serif}
+#amap .st small{font-size:13px;font-weight:400;color:var(--mute)}
+#amap button.st{cursor:pointer;border:2px solid #FF6A00;padding:11px 13px}
+#amap button.st:hover{background:#1c130d}#amap button.st:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#amap button.st[aria-pressed=true]{background:#2a1606;box-shadow:0 0 24px #FF6A0055}
+#amap .st em{margin-top:auto;padding-top:6px;font-style:normal;font-size:15px;font-weight:700;color:#FF6A00}
+#amap .st i{font-style:normal;font-size:12px;font-weight:700;background:#B8F000;color:#07080a;border-radius:99px;padding:1px 8px}
+#amap .own{margin-top:20px}#amap .own .st{width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:56px}#amap .own em{margin:0 0 0 auto;padding:0}
+#amap .det{margin-top:16px;border:1px solid var(--line);border-left:4px solid #FF6A00;border-radius:12px;background:var(--surf);padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:8px 32px}
+#amap .det h4{grid-column:1/-1;margin:0;font-size:19px;color:#fff}
+#amap .det p{margin:0;font-size:16px;color:var(--body)}#amap .det p b{display:block;font-size:13px;color:var(--mute)}#amap .det p+p b{color:#B8F000}
 #amap .samp{font-size:13px;color:var(--ash);margin-top:12px}
-@media print{#amap .ctl{display:none}#amap .n,#amap .e{opacity:1!important;transform:none!important;stroke-dashoffset:0!important}#amap .mapw{grid-template-columns:minmax(0,1fr) 220px}}
+@media(max-width:820px){#amap .map{padding:4px 14px 14px}#amap ol{grid-template-columns:minmax(0,1fr);gap:20px}#amap li+li::before{left:50%;top:-13px;margin:0 0 0 -4px;transform:rotate(135deg)}#amap .st{min-height:0}#amap li{flex-direction:column}#amap .det{grid-template-columns:minmax(0,1fr)}}
+@media print{#amap .map,#amap .det{break-inside:avoid}#amap ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}#amap li+li::before{display:none}}
 
 #dash .dw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:start;margin-top:40px}
 @media(max-width:900px){#dash .dw{grid-template-columns:minmax(0,1fr)}}
@@ -216,7 +205,6 @@ html{scroll-padding-top:140px}
 button,input,textarea,select{font-family:inherit}
 #eye{will-change:transform;backface-visibility:hidden}#rain{will-change:contents}
 
-#amap .bars em{flex:1}#amap .bars b{width:20px;font-weight:500}
 .who{font-size:16px!important;font-weight:600;color:#fff!important;margin:0 0 14px}
 #mb{display:none}#mm a{display:block;padding:13px 24px;text-decoration:none;color:#fff;font-size:17px;font-weight:500;border-top:1px solid var(--line)}
 .call .btn{height:48px;font-size:16px;padding:8px 22px}
@@ -297,14 +285,18 @@ form[hidden]{display:none}label{font-size:14px;color:var(--body);margin-bottom:-
 
 <section id="amap"><div class="w">
 <div class="head"><h2><span class="grad">Your Automation Map</span></h2>
-<p>As the evaluation loads each data source, it draws a map of how your business actually runs. Orange steps are bottlenecks, pulsing by the hours they cost you each week. Tap a step to see what we found and the automation or AI agent that fixes it.</p></div>
-<div class="mapw"><div class="mbox"><svg id="amsvg" viewBox="0 0 1000 600" role="img" aria-label="Sample process map with bottlenecks highlighted"></svg></div>
-<div class="side">
-<div class="cd"><h4>Hours lost per week, found so far</h4><div class="big" id="amtot">0 <small>hrs/week</small></div><div class="bars" id="ambars"></div></div>
-<div class="cd" id="amdet"><h4>Tap a step</h4><p style="margin:0;color:var(--mute);font-size:14px">Details appear here once the step is on the map.</p></div>
-</div></div>
-<div class="ctl"><button id="amplay">Replay</button><button id="amall">Show all</button></div>
-<p class="samp">Sample map with made-up numbers, for illustration only. Yours is built from your own data.</p>
+<p>One page that shows how work moves through your business and where it gets stuck. Choose an orange step to see the problem and the fix.</p></div>
+<p class="sum">This example loses <b>60 hours a week</b>. The top three fixes cover 40 of them.</p>
+<div class="map">
+<h3>Selling and getting paid</h3>
+<ol><li><button type="button" class="st" data-k="ph" aria-pressed="false" aria-controls="amdet"><i>Fix 1</i><span>Taking orders</span><small>Phone, counter, online</small><em>18 hrs/week</em></button></li><li><button type="button" class="st" data-k="mar" aria-pressed="false" aria-controls="amdet"><span>Pricing</span><small>By customer</small><em>4 hrs/week</em></button></li><li><div class="st"><span>Delivery</span><small>Routes</small></div></li><li><div class="st"><span>Invoicing</span><small>Statements</small></div></li><li><button type="button" class="st" data-k="ar" aria-pressed="false" aria-controls="amdet"><i>Fix 2</i><span>Collections</span><small>Past-due accounts</small><em>12 hrs/week</em></button></li></ol>
+<h3>Buying and stocking</h3>
+<ol><li><div class="st"><span>Purchasing</span><small>Orders to vendors</small></div></li><li><div class="st"><span>Receiving</span><small>Dock check-in</small></div></li><li><button type="button" class="st" data-k="bin" aria-pressed="false" aria-controls="amdet"><span>Warehouse bins</span><small>Reorder levels</small><em>7 hrs/week</em></button></li><li><button type="button" class="st" data-k="ap" aria-pressed="false" aria-controls="amdet"><span>Vendor bills</span><small>Matching and paying</small><em>9 hrs/week</em></button></li></ol>
+<h3>Running the business</h3>
+<div class="own"><button type="button" class="st" data-k="own" aria-pressed="false" aria-controls="amdet"><i>Fix 3</i><span>Owner and managers</span><small>Email, calendar, reports</small><em>10 hrs/week</em></button></div>
+</div>
+<div class="det" id="amdet" aria-live="polite"></div>
+<p class="samp">Example business with made-up numbers. Your map is built from your own information.</p>
 </div></section>
 
 <section id="dash"><div class="w">
@@ -525,46 +517,16 @@ frame();
 if(!still)new IntersectionObserver(([e])=>{const was=seen;seen=e.isIntersecting;if(seen&&!was){lt=0;requestAnimationFrame(frame)}}).observe(cv);
 }</script>
 <script>{
-const N={ven:[90,90,'Vendors','40 suppliers'],pur:[260,90,'Purchasing','POs and reorders'],
-ap:[260,230,'Vendor bills','invoice matching',9,'Vendor double billing','The same shipment billed twice, more than once a year. Bills are matched to POs by hand.','A matching agent checks every bill against the PO and receiving, and holds mismatches for your approval.'],
-rec:[430,90,'Receiving','dock check-in'],
-bin:[600,90,'Warehouse bins','min / max',7,'Stockouts on fast movers','Hundreds of items hit zero several times a year because bin min and max were set years ago.','Min and max recalculated monthly from real sales, with reorder alerts.'],
-ph:[430,260,'Phone orders','counter calls',18,'Calls go unanswered','About 30% of calls at lunch and after hours go unanswered. Staff stop working to answer basic questions.','A 24/7 phone agent handles hours, order status and messages, and routes the rest to staff.'],
-cnt:[600,260,'Counter & online','sales entry'],
-mar:[770,260,'Pricing & margin','by customer',4,'Low-margin accounts','A few big accounts buy at under 12% margin on pricing nobody has reviewed.','A margin watch flags any customer or line below target every week.'],
-del:[770,90,'Delivery','routes'],cus:[910,175,'Customers','accounts'],inv:[600,430,'Invoicing','statements'],
-ar:[430,430,'Collections','past-due follow-up',12,'Slow collections','A large balance is past 60 days. Reminders go out when someone remembers.','A collections agent drafts reminders by account history. Staff approve before anything is sent.'],
-own:[160,430,'Owner & managers','email, calendar, reports',10,'Owner buried in the inbox','Two hours a day sorting email and building reports by hand.','An AI assistant triages the inbox, drafts replies and delivers a daily dashboard brief.'],
-cash:[260,530,'Cash','bank']};
-const E=[['ven','pur'],['pur','rec'],['ven','ap'],['rec','bin'],['bin','cnt'],['ph','cnt'],['cnt','del'],['del','cus'],['cus','ph'],['cnt','mar'],['mar','cus'],['cnt','inv'],['inv','ar'],['ar','cash'],['ap','cash'],['own','ar'],['own','pur'],['own','ph']];
-const S=[['ven','pur','rec'],['bin'],['ap','cash'],['ph'],['cnt','cus','del'],['mar'],['inv','ar'],['own']];
-const svg=document.getElementById('amsvg'),ns='http://www.w3.org/2000/svg',W=150,H=50,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mk=(t,a)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-const gE=mk('g',{}),gF=mk('g',{}),gH=mk('g',{}),gN=mk('g',{});svg.append(gE,gF,gH,gN);
-const el={},ed=[];
-const tall=matchMedia('(max-width:600px)').matches;
-if(tall){[['ven','pur'],['ap','rec'],['cash','bin'],['ar','cnt'],['inv','ph'],['own','cus'],['mar','del']].forEach((p,i)=>p.forEach((k,j)=>{N[k][0]=88+j*184;N[k][1]=50+i*92}));svg.setAttribute('viewBox','0 0 360 652')}
-for(const[a,b]of E){const[x1,y1]=N[a],[x2,y2]=N[b],mx=(x1+x2)/2,my=(y1+y2)/2,d=tall?`M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`:`M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
- const p=mk('path',{d,class:'e'+(N[a][4]||N[b][4]?' hot':'')});gE.append(p);p.style.setProperty('--l',p.getTotalLength()||400);
- const f=mk('path',{d,class:'flow'});gF.append(f);ed.push({a,b,p,f})}
-for(const k in N){const[x,y,t,s,h]=N[k],g=mk('g',{class:'n',tabindex:0,role:'button','aria-label':t});
- if(h){const c=mk('circle',{cx:x,cy:y,r:0,class:'halo'});c.style.setProperty('--r0',H/2+'px');c.style.setProperty('--r1',H/2+h*(tall?.9:1.6)+(tall?10:20)+'px');gH.append(c);el[k+'h']=c}
- g.append(mk('rect',{x:x-W/2,y:y-H/2,width:W,height:H,rx:12}));const a=mk('text',{x,y:y-3});a.textContent=t;const b=mk('text',{x,y:y+14,class:'s'});b.textContent=h?h+' hrs/wk lost':s;g.append(a,b);
- g.addEventListener('click',()=>show(k));g.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();show(k)}});gN.append(g);el[k]=g}
-const tot=document.getElementById('amtot'),bars=document.getElementById('ambars'),det=document.getElementById('amdet');
-let on=new Set(),timers=[];
-function refresh(){let t=0,rows=[];for(const k of on){const h=N[k][4];if(h){t+=h;rows.push([N[k][2],h])}}
- tot.innerHTML=t+' <small>hrs/week</small>';rows.sort((a,b)=>b[1]-a[1]);bars.innerHTML=rows.map(([n,h])=>`<div><span>${n}</span><em><i style="width:${h/rows[0][1]*100}%"></i></em><b>${h}</b></div>`).join('');
- for(const e of ed){const v=on.has(e.a)&&on.has(e.b);e.p.classList.toggle('on',v);e.f.classList.toggle('on',v&&!RM)}}
-function add(i){for(const k of S[i]){on.add(k);el[k].classList.add('on',N[k][4]?'hot':'ok');if(el[k+'h'])el[k+'h'].classList.add(RM?'st':'on')}refresh()}
-function show(k){if(!on.has(k))return;for(const j in N)el[j].classList.toggle('sel',j==k);const[,,t,s,h,iss,txt,fix]=N[k];
- det.innerHTML=h?`<span class="pill">Bottleneck · ${h} hrs/week</span><h4>${iss}</h4><p style="margin:0 0 8px;font-size:14px;color:var(--body)">${txt}</p><p class="fix" style="margin:0;font-size:14px"><b>Fix:</b> ${fix}</p>`:`<h4>${t}</h4><p style="margin:0;color:var(--mute);font-size:14px">${s}. No bottleneck found here.</p>`}
-function reset(){timers.forEach(clearTimeout);timers=[];on.clear();for(const k in N){el[k].classList.remove('on','hot','ok','sel');if(el[k+'h'])el[k+'h'].classList.remove('on','st')}refresh()}
-function play(){reset();S.forEach((_,i)=>timers.push(setTimeout(()=>add(i),300+i*1100)));timers.push(setTimeout(()=>show('ph'),300+S.length*1100))}
-function all(){reset();S.forEach((_,i)=>add(i));show('ph')}
-document.getElementById('amplay').onclick=play;document.getElementById('amall').onclick=all;
-addEventListener('beforeprint',all);
-if(RM)all();else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();play()}},{threshold:.3});io.observe(svg)}
+const D={ph:['Calls go unanswered','About 30% of calls at lunch and after hours go unanswered. Staff stop working to answer basic questions.','A 24/7 phone agent handles hours, order status and messages, and routes the rest to staff.'],
+mar:['Low-margin accounts','A few big accounts buy at under 12% margin on pricing nobody has reviewed.','A margin watch flags any customer or product line below target every week.'],
+ar:['Slow collections','A large balance is past 60 days. Reminders go out when someone remembers.','A collections agent drafts reminders from each account\u2019s history. Staff approve before anything is sent.'],
+bin:['Best sellers run out','Hundreds of items hit zero several times a year because reorder levels were set years ago.','Reorder levels are recalculated monthly from real sales, with alerts.'],
+ap:['Vendors bill twice','Bills are matched to purchase orders by hand, so the same shipment sometimes gets billed twice.','A matching agent checks every bill against the order and receiving, and holds mismatches for your approval.'],
+own:['The owner is buried in email','Two hours a day go to sorting email and building reports by hand.','An AI assistant sorts the inbox, drafts replies and sends a short daily summary.']};
+const sec=document.getElementById('amap'),det=document.getElementById('amdet'),bs=sec.querySelectorAll('button.st'),narrow=matchMedia('(max-width:820px)');
+function show(b){const[t,p,f]=D[b.dataset.k];bs.forEach(x=>x.setAttribute('aria-pressed',x==b));det.innerHTML=`<h4>${t}</h4><p><b>The problem</b>${p}</p><p><b>The fix</b>${f}</p>`;
+ if(narrow.matches)b.after(det);else sec.querySelector('.map').after(det)}
+bs.forEach(b=>b.onclick=()=>show(b));show(bs[0]);narrow.addEventListener('change',()=>show(sec.querySelector('[aria-pressed=true]')))
 }</script>
 <script>{
 const P=["A vendor billing you twice, and nobody catches it.","One of your top customers quietly ordering 15% less.","A new customer asked for a credit application last week. Nobody wrote back.","A one-star Google review you never saw.","Calls rolling to voicemail at 5:50 when you close at 6.","An unhappy customer you hear about last.","A product that keeps running out because the max was never set right.","A customer you lose money on with every order.","Invoices sitting 90 days unpaid.","A salesperson making 10% fewer calls than last month, and nobody noticed.","A driver burning fuel on a route that makes no money.","Dead stock collecting dust while cash runs short.","Your vendor raised prices in March. You still haven't.","A company card charge nobody can explain.","Three of your key managers on vacation the same week. You found out Monday morning.","Hours a week spent copying numbers from one system into another.","An inbox that runs your day instead of you."];
