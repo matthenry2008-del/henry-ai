@@ -463,10 +463,33 @@ const c3=document.getElementById('eye3'),E3=HenryEyes.make(c3),hero=cv.parentEle
 if(E3)hero.classList.add('e3');else{HenryEyes.load(hero)}
 let W,H,ox,oy,cx,cy,S,fs,cols=[],T={l:0,t:0,r:0,b:0},th=0,dir=0;const ht=document.querySelector('.ht');
 const HALF=.27,AMP=.16;let NET=[],NL=[];const GL={};
-function net(){NET=[];NL=[];const n=Math.round(W*H/9000);for(let i=0;i<n;i++){const px=Math.random()**1.3*W*.62,py=Math.random()*H;const r=Math.random();NET.push({x:px,y:py,c:r<.1?'#B8F200':r<.17?'#FF5E00':'#8fb4ff',s:.8+Math.random()*1.8,p:Math.random()*6.3})}
- NET.forEach((a,i)=>{NET.map((b,j)=>[Math.hypot(a.x-b.x,a.y-b.y),j]).filter(d=>d[1]>i).sort((p,q)=>p[0]-q[0]).slice(0,2).forEach(([d,j])=>{if(d<W*.12)NL.push([a,NET[j],d])})})}
-function drawNet(t){x.save();x.lineWidth=1;for(const [a,b,d] of NL){x.globalAlpha=.16*(1-d/(W*.12))+.04;x.strokeStyle='#8fb4ff';x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
- for(const p of NET){x.globalAlpha=.35+.25*Math.sin(t/900+p.p);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.s,0,7);x.fill()}x.restore()}
+// Background network: evenly spread points across the whole hero, drawn once to its own layer.
+// Each frame then only draws the pulses of data running from point to point, mostly toward the eye.
+let PU=[],base=null,GAP=90;const LIME='#B8F200',ORG='#FF6A00',ICE='#9cc8ff',GLOW={};
+const calm=(px,py)=>{const v=dim(px,py);return v<1?v*.7:1};
+function net(){NET=[];NL=[];PU=[];GAP=mob.matches?62:Math.min(104,Math.max(78,W/17));const R=S/2,near=GAP*.68,tries=Math.round(W*H/(GAP*GAP)*22);
+ for(let i=0;i<tries;i++){const px=Math.random()*(W+40)-20,py=Math.random()*(H+40)-20;if(Math.hypot(px-cx,py-cy)<R*1.1||NET.some(b=>Math.hypot(b.x-px,b.y-py)<near))continue;
+  const r=Math.random(),c=r<.12?LIME:r<.22?ORG:r<.34?'#4C9AFF':'#8fb4ff',z=Math.random();NET.push({x:px,y:py,c,z,s:r<.34?2.2+z*1.6:1+z*1.3,k:calm(px,py),l:[],f:0})}
+ const join=(a,b,d)=>{const l={a,b,d,k:(a.k+b.k)/2};NL.push(l);a.l.push(l);b.l.push(l)};
+ const clear=(a,b)=>{const vx=b.x-a.x,vy=b.y-a.y,q=Math.max(0,Math.min(1,((cx-a.x)*vx+(cy-a.y)*vy)/(vx*vx+vy*vy)));return Math.hypot(a.x+vx*q-cx,a.y+vy*q-cy)>R*1.02};
+ for(const a of NET.slice()){NET.map(b=>[Math.hypot(a.x-b.x,a.y-b.y),b]).filter(q=>q[0]>0&&q[0]<GAP*1.7).sort((p,q)=>p[0]-q[0]).slice(0,3).forEach(([d,b])=>{if(!a.l.some(l=>l.a==b||l.b==b)&&clear(a,b))join(a,b,d)})}
+ // Points beside the eye also connect into it
+ if(S)for(const a of NET.slice()){const m=Math.hypot(a.x-cx,a.y-cy);if(m<R+GAP*.95){const e={x:cx+(a.x-cx)/m*R*.95,y:cy+(a.y-cy)/m*R*.95,k:1,l:[],f:0,end:1};join(a,e,m-R*.95)}}
+ const d=cv.width/W;base=document.createElement('canvas');base.width=cv.width;base.height=cv.height;const g=base.getContext('2d');g.scale(d,d);g.strokeStyle='#8fb4ff';g.lineWidth=1;
+ for(const l of NL){g.globalAlpha=(.17+.2*Math.max(0,1-l.d/(GAP*1.7)))*l.k;g.beginPath();g.moveTo(l.a.x,l.a.y);g.lineTo(l.b.x,l.b.y);g.stroke()}
+ for(const p of NET){g.fillStyle=p.c;if(p.s>2.1){g.globalAlpha=.13*p.k;g.beginPath();g.arc(p.x,p.y,p.s*2.6,0,7);g.fill()}g.globalAlpha=(.45+.4*p.z)*p.k;g.beginPath();g.arc(p.x,p.y,p.s,0,7);g.fill()}
+ if(!still&&NL.length){const n=Math.min(mob.matches?16:46,Math.round(NL.length/6));for(let i=0;i<n;i++)PU.push(start({},Math.random()))}}
+function start(u,q=0){const l=NL[Math.random()*NL.length|0];u.l=l;u.a=l.a.end?l.b:l.a;u.q=q;u.hop=3+Math.random()*6|0;const r=Math.random();u.c=r<.45?LIME:r<.85?ORG:ICE;u.v=70+Math.random()*70;return u}
+function glow(c){if(GLOW[c])return GLOW[c];const k=document.createElement('canvas');k.width=k.height=48;const g=k.getContext('2d'),r=g.createRadialGradient(24,24,0,24,24,24);r.addColorStop(0,'#fff');r.addColorStop(.16,c);r.addColorStop(.4,c+'55');r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(0,0,48,48);return GLOW[c]=k}
+function drawNet(sec){if(!base)return;x.drawImage(base,0,0,W,H);if(still)return;x.save();x.lineCap='round';x.globalCompositeOperation='lighter';
+ for(const u of PU){const l=u.l,a=u.a,b=l.a==a?l.b:l.a;u.q+=u.v*sec/l.d;const q=Math.min(1,u.q),t=Math.max(0,q-Math.min(.6,34/l.d)),px=a.x+(b.x-a.x)*q,py=a.y+(b.y-a.y)*q,k=a.k+(b.k-a.k)*q;
+  x.strokeStyle=u.c;for(let i=0;i<3;i++){const w=t+(q-t)*i/3;x.globalAlpha=[.18,.4,.8][i]*k;x.lineWidth=1.2+i*.5;x.beginPath();x.moveTo(a.x+(b.x-a.x)*w,a.y+(b.y-a.y)*w);const e=t+(q-t)*(i+1)/3;x.lineTo(a.x+(b.x-a.x)*e,a.y+(b.y-a.y)*e);x.stroke()}
+  x.globalAlpha=k;x.drawImage(glow(u.c),px-8,py-8,16,16);
+  if(u.q>=1){b.f=1;b.fc=u.c;const away=b.l.filter(m=>m!=l);if(b.end||!away.length||--u.hop<0){start(u);continue}
+   const far=m=>{const o=m.a==b?m.b:m.a;return Math.hypot(o.x-cx,o.y-cy)};u.l=Math.random()<.55?away.reduce((m,o)=>far(o)<far(m)?o:m):away[Math.random()*away.length|0];u.a=b;u.q=0}}
+ // A point lights up when data reaches it
+ for(const p of NET)if(p.f>0){const z=16+18*p.f;x.globalAlpha=p.f*.75*p.k;x.drawImage(glow(p.fc),p.x-z/2,p.y-z/2,z,z);p.f-=sec*1.8}
+ x.restore()}
 const dim=(px,py)=>{const dx=Math.max(T.l-px,0,px-T.r),dy=Math.max(T.t-py,0,py-T.b),d=Math.hypot(dx,dy);return d>60?1:.35+.65*d/60};
 function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio,mob.matches?1.5:2);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
  const e=eye.getBoundingClientRect(),q=ht.getBoundingClientRect();T={l:q.left-r.left-10,t:q.top-r.top-10,r:q.right-r.left+10,b:q.bottom-r.top+10};
@@ -483,7 +506,7 @@ function pick(){const r=Math.random();return r<.08?'#FF5E00':r<.2?'#B8F200':'#57
 let seen=true;let lt=0;function frame(t=0){
  if(!W){requestAnimationFrame(frame);return}
  const dt=lt?Math.min(50,t-lt)/16.67:1;if(!still&&lt){const g=t-lt;if(g<250){slow+=g;if(++sn==60){if(slow/60>26&&HenryEyes.slower()&&E3)E3.fit();slow=sn=0}}}lt=t;
- aim(t,dt*.01667);x.clearRect(0,0,W,H);drawNet(still?0:t);if(pw<.02){if(!still)requestAnimationFrame(frame);return}
+ aim(t,dt*.01667);x.clearRect(0,0,W,H);drawNet(dt*.01667);if(pw<.02){if(!still)requestAnimationFrame(frame);return}
  x.save();cone();x.globalAlpha=pw;
  const g2=ray(dir),gr=x.createLinearGradient(ox,oy,ox+(g2[0]-ox)*.45,oy+(g2[1]-oy)*.45);gr.addColorStop(0,'#4C9AFFaa');gr.addColorStop(.35,'#2F80ED44');gr.addColorStop(1,'#2F80ED14');x.fillStyle=gr;x.fill();x.clip();
  x.font=`500 ${fs}px Inter,monospace`;x.textAlign='center';
