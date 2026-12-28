@@ -124,8 +124,8 @@ html{scroll-padding-top:140px}
 #amap .det h4{grid-column:1/-1;margin:0;font-size:19px;color:#fff}
 #amap .det p{margin:0;font-size:16px;color:var(--body)}#amap .det p b{display:block;font-size:13px;color:var(--mute)}#amap .det p+p b{color:#B8F000}
 #amap .samp{font-size:13px;color:var(--ash);margin-top:12px}
-@media(max-width:820px){#amap .map{padding:4px 14px 14px}#amap ol{grid-template-columns:minmax(0,1fr);gap:20px}#amap li+li::before{left:50%;top:-13px;margin:0 0 0 -4px;transform:rotate(135deg)}#amap .st{min-height:0}#amap li{flex-direction:column}#amap .det{grid-template-columns:minmax(0,1fr)}}
-@media print{#amap .map,#amap .det{break-inside:avoid}#amap ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}#amap li+li::before{display:none}}
+@media screen and (max-width:820px){#amap .map{padding:4px 14px 14px}#amap ol{grid-template-columns:minmax(0,1fr);gap:20px}#amap li+li::before{left:50%;top:-13px;margin:0 0 0 -4px;transform:rotate(135deg)}#amap .st{min-height:0}#amap li{flex-direction:column}#amap .det{grid-template-columns:minmax(0,1fr)}}
+@media print{#amap .map,#amap .det{break-inside:avoid}#amap ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}#amap li+li::before{display:none}#amap .st{padding:8px;font-size:13px}#amap button.st{padding:7px}#amap .st small{font-size:11px}#amap .own .st{padding:8px 10px}}
 
 #dash .dw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:start;margin-top:40px}
 @media(max-width:900px){#dash .dw{grid-template-columns:minmax(0,1fr)}}
@@ -523,10 +523,11 @@ ar:['Slow collections','A large balance is past 60 days. Reminders go out when s
 bin:['Best sellers run out','Hundreds of items hit zero several times a year because reorder levels were set years ago.','Reorder levels are recalculated monthly from real sales, with alerts.'],
 ap:['Vendors bill twice','Bills are matched to purchase orders by hand, so the same shipment sometimes gets billed twice.','A matching agent checks every bill against the order and receiving, and holds mismatches for your approval.'],
 own:['The owner is buried in email','Two hours a day go to sorting email and building reports by hand.','An AI assistant sorts the inbox, drafts replies and sends a short daily summary.']};
-const sec=document.getElementById('amap'),det=document.getElementById('amdet'),bs=sec.querySelectorAll('button.st'),narrow=matchMedia('(max-width:820px)');
+const sec=document.getElementById('amap'),det=document.getElementById('amdet'),bs=sec.querySelectorAll('button.st'),narrow=matchMedia('screen and (max-width:820px)');
 function show(b){const[t,p,f]=D[b.dataset.k];bs.forEach(x=>x.setAttribute('aria-pressed',x==b));det.innerHTML=`<h4>${t}</h4><p><b>The problem</b>${p}</p><p><b>The fix</b>${f}</p>`;
  if(narrow.matches)b.after(det);else sec.querySelector('.map').after(det)}
-bs.forEach(b=>b.onclick=()=>show(b));show(bs[0]);narrow.addEventListener('change',()=>show(sec.querySelector('[aria-pressed=true]')))
+bs.forEach(b=>b.onclick=()=>show(b));show(bs[0]);narrow.addEventListener('change',()=>show(sec.querySelector('[aria-pressed=true]')));
+addEventListener('beforeprint',()=>sec.querySelector('.map').after(det));addEventListener('afterprint',()=>show(sec.querySelector('[aria-pressed=true]')))
 }</script>
 <script>{
 const P=["A vendor billing you twice, and nobody catches it.","One of your top customers quietly ordering 15% less.","A new customer asked for a credit application last week. Nobody wrote back.","A one-star Google review you never saw.","Calls rolling to voicemail at 5:50 when you close at 6.","An unhappy customer you hear about last.","A product that keeps running out because the max was never set right.","A customer you lose money on with every order.","Invoices sitting 90 days unpaid.","A salesperson making 10% fewer calls than last month, and nobody noticed.","A driver burning fuel on a route that makes no money.","Dead stock collecting dust while cash runs short.","Your vendor raised prices in March. You still haven't.","A company card charge nobody can explain.","Three of your key managers on vacation the same week. You found out Monday morning.","Hours a week spent copying numbers from one system into another.","An inbox that runs your day instead of you."];
