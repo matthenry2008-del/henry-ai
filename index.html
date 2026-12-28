@@ -127,70 +127,34 @@ html{scroll-padding-top:140px}
 @media(max-width:820px){#amap .map{padding:4px 14px 14px}#amap ol{grid-template-columns:minmax(0,1fr);gap:20px}#amap li+li::before{left:50%;top:-13px;margin:0 0 0 -4px;transform:rotate(135deg)}#amap .st{min-height:0}#amap li{flex-direction:column}#amap .det{grid-template-columns:minmax(0,1fr)}}
 @media print{#amap .map,#amap .det{break-inside:avoid}#amap ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}#amap li+li::before{display:none}}
 
-#dash .dw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px;align-items:start;margin-top:40px}
-@media(max-width:900px){#dash .dw{grid-template-columns:minmax(0,1fr)}}
-#dash ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-#dash li{color:var(--body);padding-left:22px;position:relative}
-#dash li:before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:2px;background:var(--c,#4C9AFF)}
-#dash .rule{margin-top:24px;border:1px solid var(--line);border-radius:10px;padding:16px 18px;background:var(--surf);color:var(--body)}
-#dash .rule b{color:#B8F000}
-.db{background:#0b0d10;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 30px 80px #0008}
-.db .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:var(--mute)}
-.db .top b{color:#fff;font-size:15px}.db .live{color:#B8F000}.db .live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#B8F000;margin-right:6px;animation:dbp 1.6s infinite}
-@keyframes dbp{50%{opacity:.25}}
-.db .kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media(max-width:560px){.db .kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.db .t{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:12px}
-.db .t small{display:block;font-size:11px;color:var(--mute);letter-spacing:.3px;text-transform:uppercase}
-.db .t>b{display:block;font-size:22px;font-weight:700;color:#fff;margin-top:4px}
-.db .t i{font-style:normal;font-size:12px}.up{color:#B8F000}.dn{color:#FF6A00}
-.db .row2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;margin-top:10px}
-@media(max-width:560px){.db .row2{grid-template-columns:minmax(0,1fr)}}
-.db h5{margin:0 0 8px;font-size:12px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
-.db .flag{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--body)}
-.db .flag:first-of-type{border-top:0}
-.db .flag em{flex:none;font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;height:fit-content}
-.db .r{background:#3a1405;color:#FF6A00}.db .y{background:#2b2a06;color:#E8D500}.db .g{background:#1d2b05;color:#B8F000}
-.db .cust{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 10px;font-size:13px;color:var(--body);align-items:center}
-.db .cust .h{color:var(--mute);font-size:11px}
-.db svg{display:block;width:100%;height:auto}
-
-.anyt{margin-top:56px}.anyt h3{font-size:24px;margin:0 0 6px}.anyt>p{color:var(--mute);margin:0 0 20px;max-width:680px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{font-size:14px;color:var(--body);background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
-.chips span.k{border-color:#B8F00066;color:#fff}
-.chips span.more{border-style:dashed;color:#B8F000}
-
-.dev{display:flex;align-items:flex-end;justify-content:center;gap:28px;margin:48px 0 8px;flex-wrap:wrap}
-.dev figure{margin:0;text-align:center}
-.dev figcaption{margin-top:14px;font-size:14px;color:var(--mute)}.dev figcaption b{display:block;color:#fff;font-weight:600;font-size:15px}
-.lap .scr{width:420px;height:262px;border:10px solid #1c1f22;border-bottom-width:14px;border-radius:14px 14px 4px 4px;background:#0b0d10;overflow:hidden;padding:12px;text-align:left}
-.lap .base{width:500px;height:14px;margin:0 auto;background:linear-gradient(#2a2e33,#15171a);border-radius:0 0 14px 14px;position:relative;left:-40px}
-.lap{width:420px}
-.tab .scr{width:220px;height:290px;border:10px solid #1c1f22;border-radius:20px;background:#0b0d10;overflow:hidden;padding:10px;text-align:left}
-.ph .scr{width:150px;height:300px;border:7px solid #1c1f22;border-radius:26px;background:radial-gradient(circle at 50% 0,#1a2440,#07080a 70%);overflow:hidden;padding:26px 8px 8px;text-align:left;position:relative}
-.ph .scr:before{content:"";position:absolute;top:7px;left:50%;width:44px;height:10px;margin-left:-22px;border-radius:9px;background:#000}
-.mini{font-size:9px;color:var(--mute)}.mini b{color:#fff}
-.mk{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
-.mk div{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:6px}
-.mk small{display:block;font-size:7px;color:var(--mute);text-transform:uppercase}.mk strong{display:block;font-size:13px;color:#fff}
-.mbars{display:flex;align-items:flex-end;gap:4px;height:130px;margin-top:10px;padding:8px;background:var(--surf);border:1px solid var(--line);border-radius:6px}
-.mbars i{flex:1;border-radius:2px;background:linear-gradient(#FF6A00,#A77BFF 60%,#4C9AFF)}
-.mf{display:flex;gap:6px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--line);font-size:9px;color:var(--body);line-height:1.35}
-.mf em{flex:none;font-style:normal;font-size:7px;font-weight:700;padding:1px 5px;border-radius:99px}
-.ntime{text-align:center;color:#fff;font-size:30px;font-weight:300;line-height:1;margin:6px 0 2px}.ndate{text-align:center;font-size:9px;color:var(--mute);margin-bottom:14px}
-.note2{background:#1b1e23ee;border-radius:12px;padding:8px;margin-bottom:6px;font-size:9px;color:var(--body);line-height:1.35}
-.note2 b{display:flex;justify-content:space-between;font-size:8px;color:var(--mute);font-weight:600;margin-bottom:3px}.note2 strong{color:#fff}
-@media(max-width:900px){.lap{width:300px}.lap .scr{width:300px;height:190px}.lap .base{width:350px;left:-25px}.mbars{height:44px}.mk strong{font-size:11px}}
-
-#dash .punch{font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.2;color:#fff;margin:8px 0 14px}#dash .punch span{color:#B8F000}
-.vs{margin-top:56px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.vs div{display:grid;grid-template-columns:1fr 1fr}
-.vs div>*{padding:14px 18px;border-top:1px solid var(--line);font-size:15px}
-.vs div:first-child>*{border-top:0;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.4px}
-.vs div>*:first-child{color:var(--mute);background:var(--surf)}
-.vs div>*:last-child{color:#fff;background:var(--elev);border-left:1px solid var(--line)}
-.vs div:first-child>*:last-child{color:#B8F000}
+#dash .punch{font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.2;color:#fff;margin:8px 0 14px}#dash .punch span{display:block;color:#B8F000}
+#dash .head{max-width:860px}#dash .head p:last-child{max-width:720px}
+#dash .od{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;margin-top:48px;align-items:start}
+#dash .db{border:1px solid var(--line);border-radius:16px;padding:24px;background:radial-gradient(circle at 20% 0,#0c1630,var(--canvas) 70%)}
+#dash h3{margin:0 0 16px}
+#dash .kp{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#dash .kp li{border:1px solid #2a3858;border-radius:12px;background:#0d1424;padding:12px 14px;font-size:14px;color:var(--body)}
+#dash .kp b{display:block;font-size:26px;line-height:1.25;color:#fff}#dash .kp .up{color:#B8F000}#dash .kp .dn{color:#FF6A00}
+#dash h4{margin:0 0 4px;font-size:16px;font-weight:700;color:#FF6A00}
+#dash .fl{list-style:none;margin:0;padding:0}
+#dash .fl li{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:2px 16px;align-items:center;padding:12px 0;border-top:1px solid #2a3858;font-size:16px;line-height:1.45;color:var(--body)}
+#dash .fl li:first-child{border-top:0}#dash .fl b{color:#fff;font-weight:600}
+#dash .fl em{font-style:normal;font-size:13px;font-weight:700;background:#B8F000;color:#07080a;border-radius:99px;padding:1px 10px;white-space:nowrap}
+#dash .ph{border:8px solid #24282d;border-radius:36px;padding:28px 14px 22px;background:radial-gradient(circle at 50% 0,#1a2440,#07080a 75%)}
+#dash .ph time{display:block;text-align:center;font-size:44px;font-weight:300;line-height:1.1;color:#fff;margin-bottom:20px}
+#dash .ph p{margin:0 0 10px;background:#1f2329;border-radius:16px;padding:12px 14px;font-size:15px;line-height:1.45;color:var(--ink)}#dash .ph p:last-child{margin:0}
+#dash .ph b{display:block;font-size:13px;color:#B8F000}
+#dash .cap{margin:14px 0 0;font-size:15px;color:var(--body)}
+#dash .samp{font-size:13px;color:var(--ash);margin:12px 0 0}
+#dash .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+#dash .two div{border:1px solid var(--line);border-left:4px solid #B8F000;border-radius:12px;background:var(--surf);padding:20px 22px}
+#dash .two h3{font-size:19px;font-weight:700;margin:0 0 8px}#dash .two p{margin:0}
+#dash .any{margin-top:56px}#dash .any h3{font-size:26px;font-weight:700;margin:0 0 6px}#dash .any>p{max-width:720px;margin:0 0 28px}
+#dash .wt{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px}
+#dash .wt li{border-left:8px solid var(--c);padding:2px 0 2px 16px}#dash .wt b{display:block;color:#fff;font-weight:600}#dash .wt span{color:var(--mute);font-size:15px}
+@media(max-width:980px){#dash .od{grid-template-columns:minmax(0,1fr)}#dash .side{max-width:360px;width:100%;margin:auto}#dash .wt{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){#dash .db{padding:18px 16px}#dash .kp{grid-template-columns:1fr 1fr}#dash .fl li{grid-template-columns:minmax(0,1fr) auto}#dash .fl span{grid-column:1/-1;grid-row:2}#dash .two,#dash .wt{grid-template-columns:minmax(0,1fr)}}
+@media print{#dash .od{grid-template-columns:minmax(0,1fr) 210px;gap:16px}#dash .kp{grid-template-columns:1fr 1fr}#dash{break-before:page}#dash .fl li{grid-template-columns:100px minmax(0,1fr) auto}#dash .db,#dash .side,#dash .two div,#dash .wt li{break-inside:avoid}}
 
 .rot{font-size:clamp(20px,2vw,27px);font-weight:500;color:var(--ink);line-height:1.3;min-height:2.6em;text-shadow:0 0 6px #07080a,0 0 14px #07080a,0 0 24px #07080a}
 .rot span{display:inline-block;border-left:3px solid #FF6A00;padding-left:14px;transition:opacity .5s,transform .5s}
@@ -209,27 +173,17 @@ button,input,textarea,select{font-family:inherit}
 #mb{display:none}#mm a{display:block;padding:13px 24px;text-decoration:none;color:#fff;font-size:17px;font-weight:500;border-top:1px solid var(--line)}
 .call .btn{height:48px;font-size:16px;padding:8px 22px}
 form[hidden]{display:none}label{font-size:14px;color:var(--body);margin-bottom:-6px}
-.fold summary{display:none}
 @media(max-width:1024px){nav .l a:not(.btn){padding:12px 0}}
 @media(max-width:820px){
  html{scroll-padding-top:84px}
  nav .l{gap:12px}#mb{display:grid;gap:5px;place-content:center;width:44px;height:44px;background:none;border:1px solid var(--line);border-radius:8px;cursor:pointer}#mb i{width:18px;height:2px;background:#fff}nav .l .btn{height:44px}
- .fold summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:10px;color:#fff;font-weight:500;cursor:pointer;list-style:none}
- .fold summary::-webkit-details-marker{display:none}.fold summary:after{content:"+";font-size:22px;color:#B8F000}.fold[open] summary:after{content:"\2212"}.fold[open] summary{margin-bottom:16px}
- .dev{flex-wrap:nowrap;justify-content:flex-start;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-24px;padding:0 24px 12px;scroll-padding:24px}
- .dev figure{flex:none;scroll-snap-align:start;display:flex;flex-direction:column}
- .lap,.lap .scr{width:310px}.lap .scr{height:330px;border-radius:14px}.lap .base{display:none}.mbars{height:120px}
- .lap .mk{grid-template-columns:1fr 1fr}.lap .mk strong{font-size:18px}
- .tab .scr{width:290px;height:330px;overflow:hidden}.ph .scr{width:250px;height:330px;padding:26px 10px 8px}
- .mini,.mf,.note2{font-size:13px}.mk small,.mf em,.note2 b,.ndate{font-size:11px}.mf{padding:7px 0}
- .db .t small,.db h5,.db .flag em,.db .cust .h{font-size:12px}
  .path,.steps,.del,.build,.run{margin-top:28px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @page{size:8.55in 11.05in;margin:.525in;background:#07080a}
-@media print{nav,#mb,#mm,.fold summary{display:none!important}.dev{break-inside:avoid}.grad{color:#4C9AFF;-webkit-text-fill-color:#4C9AFF;background:none}#eyeglow{display:none}
+@media print{nav,#mb,#mm{display:none!important}.grad{color:#4C9AFF;-webkit-text-fill-color:#4C9AFF;background:none}#eyeglow{display:none}
  .hero{min-height:0;flex-direction:column;align-items:flex-start}#eye{position:static;height:2.6in;transform:none!important}.ht{width:100%;padding:12px 0}
- .dev{zoom:.72;overflow:visible;margin-inline:0;padding:0}.ponly{display:block!important}}
+ .ponly{display:block!important}}
 </style><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&amp;text=HENRYAICOSULTG%20&amp;display=swap">
 <style>
 .llogo{position:relative;height:100px;aspect-ratio:470/188;flex:none}.llogo svg,.llogo img{position:absolute;inset:0;width:100%;height:100%}
@@ -303,83 +257,38 @@ form[hidden]{display:none}label{font-size:14px;color:var(--body);margin-bottom:-
 <div class="head"><h2><span class="grad">Your Owner's Dashboard</span></h2>
 <p class="punch">Spreadsheets and charts show you numbers. <span>Your dashboard shows you the red flags.</span></p>
 <p>AI monitors your company data around the clock and puts the red flags on your dashboard. Check it at the office, in the truck or on vacation, from your phone, tablet or laptop. You decide what counts as major, and we'll text or email you when it happens.</p></div>
-<div class="dev" aria-label="The dashboard on a laptop, a tablet and a phone">
-<figure class="lap"><div class="scr"><div class="mini"><b>Good morning. Here's yesterday.</b> <span style="float:right;color:#B8F000">● Live</span></div>
-<div class="mk"><div><small>Sales</small><strong>$48,210</strong></div><div><small>Gross profit</small><strong>31.4%</strong></div><div><small>To collect</small><strong>$212k</strong></div><div><small>Open POs</small><strong>27</strong></div></div>
-<div class="mbars"><i style="height:55%"></i><i style="height:62%"></i><i style="height:66%"></i><i style="height:48%"></i><i style="height:58%"></i><i style="height:70%"></i><i style="height:64%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:63%"></i><i style="height:75%"></i><i style="height:68%"></i><i style="height:80%"></i><i style="height:86%"></i></div></div><div class="base"></div>
-<figcaption><b>At the office</b>The whole business on one screen</figcaption></figure>
-<figure class="tab"><div class="scr"><div class="mini"><b>Flags today</b></div>
-<div class="mf" style="border:0"><em class="r" style="background:#3a1405;color:#FF6A00">Review</em><span>New 1-star Google review. Reply drafted.</span></div>
-<div class="mf"><em style="background:#3a1405;color:#FF6A00">Customer</em><span>Lakeside Collision: 1 order, normally 6.</span></div>
-<div class="mf"><em style="background:#3a1405;color:#FF6A00">Call report</em><span>Pine Ridge unhappy about late deliveries.</span></div>
-<div class="mf"><em style="background:#3a1405;color:#FF6A00">Phones</em><span>14 calls unanswered. Voicemail on at 5:40.</span></div>
-<div class="mf"><em style="background:#3a1405;color:#FF6A00">Card</em><span>Card 4471 spent $2,380. Normal $400.</span></div>
-<div class="mf"><em style="background:#2b2a06;color:#E8D500">Vehicle</em><span>Van 2 fuel per mile up 38%.</span></div>
+<div class="od">
+<div><div class="db">
+<h3>Good morning. Here&rsquo;s yesterday.</h3>
+<ul class="kp"><li>Sales<b>$48,210</b><span class="up">6% above normal</span></li><li>Gross profit<b>31.4%</b><span class="dn">Down 0.8 points</span></li><li>Customers owe you<b>$212k</b><span class="dn">$38k is 60+ days late</span></li><li>On order<b>$64k</b><span>Due in this week</span></li></ul>
+<h4>5 red flags</h4>
+<ul class="fl">
+<li><b>Key customer</b><span>Lakeside Supply ordered once. They normally order 6 times a day.</span><em>Text sent</em></li>
+<li><b>Online review</b><span>New 1-star Google review. A reply is ready for you to approve.</span><em>Email sent</em></li>
+<li><b>Phones</b><span>14 calls went unanswered. Voicemail came on 20 minutes before closing.</span></li>
+<li><b>Company card</b><span>One card spent $2,380. It normally spends about $400 a day.</span></li>
+<li><b>Vehicles</b><span>Van 2 used 38% more fuel per mile than normal.</span></li>
+</ul></div>
+<p class="samp">Example dashboard with made-up names and numbers.</p></div>
+<div class="side"><div class="ph"><time>7:02</time>
+<p><b>Text message</b>Lakeside Supply ordered once yesterday. Normal is 6 times a day.</p>
+<p><b>Email</b>New 1-star Google review. A reply is ready for you to approve.</p></div>
+<p class="cap">You set the rules. For example: &ldquo;Text me if a key customer&rsquo;s orders drop by half.&rdquo;</p></div>
 </div>
-<figcaption><b>On vacation</b>Five minutes by the pool</figcaption></figure>
-<figure class="ph"><div class="scr"><div class="ntime">7:02</div><div class="ndate">Thursday</div>
-<div class="note2"><b><span>OWNER'S DASHBOARD</span><span>now</span></b><strong>Key customer alert.</strong> Lakeside Collision ordered once yesterday. Normally 6 a day.</div>
-<div class="note2"><b><span>OWNER'S DASHBOARD</span><span>2m</span></b><strong>New 1-star review</strong> on Google. Tap to approve the reply.</div></div>
-<figcaption><b>On the road</b>Alerts the moment it matters</figcaption></figure>
+<div class="two">
+<div><h3>Know when a key customer slows down</h3><p>Often, about 20% of customers bring in 80% of sales. We track how often each one normally orders, so you can call before you lose them.</p></div>
+<div><h3>Hear about unhappy customers first</h3><p>Owners are often the last to know. AI reads your team&rsquo;s call reports and flags any sign of an unhappy customer.</p></div>
 </div>
-
-<div class="dw"><div>
-<details class="fold" open><summary>See everything it watches</summary>
-<ul>
-<li style="--c:#4C9AFF">Daily sales and gross profit, today against your normal</li>
-<li style="--c:#A77BFF">Margin by product line and by customer</li>
-<li style="--c:#FF6A00">Accounts receivable: what's out there to collect, and how old it is</li>
-<li style="--c:#B8F000">Open purchase orders and what's due in</li>
-<li style="--c:#4C9AFF">Sales velocity on the products that matter</li>
-<li style="--c:#A77BFF">Vehicles: miles, fuel use and cost per route, flagged when something looks off</li>
-<li style="--c:#FF6A00">Company credit cards: daily spend against normal, with anything unusual flagged</li>
-<li style="--c:#B8F000">Safety: incidents, accidents and days since the last one, with open follow-ups</li>
-<li style="--c:#A77BFF">Online reviews: a new bad review reaches you within minutes</li>
-<li style="--c:#4C9AFF">Sales activity: calls made yesterday against normal, by salesperson</li>
-<li style="--c:#B8F000">Phones: calls that went unanswered, who took fewer calls than normal, and lines sent to voicemail before closing</li>
-<li style="--c:#FF6A00">Deliveries: stops made, late deliveries and how far off target, routes that left late or didn't run</li>
-<li style="--c:#FF6A00">Flags the moment something looks wrong</li>
-</ul></details>
-<div class="rule"><b>Watch the 20% that make up 80%.</b> We track the buying habits of your key customers. If an account that normally orders six times a day orders once yesterday, you hear about it that morning. Did something go wrong? Did we upset them? You get to ask before they're gone.</div>
-<div class="rule"><b>Hear it first, not last.</b> Owners are usually the last to learn a customer is unhappy, because nobody wants to deliver that news. AI reads every call report from the past week and puts any sign of an unhappy customer in front of you automatically.</div>
-</div>
-<div class="db" aria-label="Sample owner's dashboard">
-<div class="top"><b>Good morning. Here's yesterday.</b><span class="live">Live</span></div>
-<div class="kp">
-<div class="t"><small>Sales</small><b>$48,210</b><i class="up">▲ 6% vs. normal</i></div>
-<div class="t"><small>Gross profit</small><b>31.4%</b><i class="dn">▼ 0.8 pts</i></div>
-<div class="t"><small>To collect</small><b>$212k</b><i class="dn">$38k past 60 days</i></div>
-<div class="t"><small>Open POs</small><b>27</b><i class="up">$64k due this week</i></div>
-</div>
-<div class="row2">
-<div class="t"><h5>Flags</h5>
-<div class="flag"><em class="r">Key customer</em><span><strong style="color:#fff;font-weight:600">Lakeside Collision</strong> ordered once yesterday. Normally 6 a day.</span></div>
-<div class="flag"><em class="r">Call report</em><span>Two call reports this week mention late deliveries at Pine Ridge Auto Body.</span></div>
-<div class="flag"><em class="r">Review</em><span>New 1-star Google review 40 minutes ago. A reply is drafted for you to approve.</span></div>
-<div class="flag"><em class="r">Phones</em><span>14 calls went unanswered yesterday. Main line went to voicemail at 5:40, 20 minutes before closing.</span></div>
-<div class="flag"><em class="y">On hold</em><span>$6,200 of stock has sat on hold for 9+ days where customers can't buy it.</span></div>
-<div class="flag"><em class="y">Vehicle</em><span>Van 2 used 38% more fuel per mile than its normal. Check idling or a fuel card.</span></div>
-<div class="flag"><em class="r">Card spend</em><span>Card ending 4471 spent $2,380 yesterday. Normal is about $400 a day.</span></div>
-<div class="flag"><em class="y">Margin</em><span>Brake line margin fell to 19% this week, from 27%.</span></div>
-</div>
-<div class="t"><h5>Sales, last 14 days</h5>
-<svg viewBox="0 0 280 90" aria-hidden="true"><defs><linearGradient id="dbg" x1="0" x2="1"><stop offset="0" stop-color="#4C9AFF"/><stop offset=".5" stop-color="#A77BFF"/><stop offset="1" stop-color="#FF6A00"/></linearGradient></defs>
-<g fill="url(#dbg)"><rect x="2" y="38" width="14" height="52" rx="3"/><rect x="22" y="32" width="14" height="58" rx="3"/><rect x="42" y="29" width="14" height="61" rx="3"/><rect x="62" y="41" width="14" height="49" rx="3"/><rect x="82" y="35" width="14" height="55" rx="3"/><rect x="102" y="27" width="14" height="63" rx="3"/><rect x="122" y="30" width="14" height="60" rx="3"/><rect x="142" y="33" width="14" height="57" rx="3"/><rect x="162" y="26" width="14" height="64" rx="3"/><rect x="182" y="31" width="14" height="59" rx="3"/><rect x="202" y="24" width="14" height="66" rx="3"/><rect x="222" y="28" width="14" height="62" rx="3"/><rect x="242" y="22" width="14" height="68" rx="3"/><rect x="262" y="19" width="14" height="71" rx="3"/></g></svg>
-<h5 style="margin-top:10px">Sales calls yesterday</h5><div style="font-size:22px;font-weight:700;color:#fff">38 <span style="font-size:12px;font-weight:400;color:#FF6A00">▼ below normal of 45</span></div>
-<h5 style="margin-top:10px">Key customers, orders per day</h5>
-<div class="cust"><span class="h">Account</span><span class="h">Normal</span><span class="h">Yesterday</span>
-<span>Lakeside Collision</span><span>6</span><span class="dn">1 ▼</span>
-<span>North Shore Fleet</span><span>4</span><span class="up">5</span>
-<span>Pine Ridge Auto Body</span><span>3</span><span class="up">3</span></div>
-</div></div>
-<p class="samp" style="font-size:12px;color:var(--ash);margin:12px 0 0">Sample dashboard with made-up names and numbers.</p>
-</div></div>
-<div class="vs" role="table" aria-label="Spreadsheets and charts compared with your Owner's Dashboard"><div role="row"><span role="cell">Spreadsheets and charts</span><span role="cell">Your Owner's Dashboard</span></div><div role="row"><span role="cell">Charts you have to read</span><span role="cell">Plain-English alerts: “Smith Auto is down 30% this month”</span></div><div role="row"><span role="cell">You go looking</span><span role="cell">It comes to you, on your phone</span></div><div role="row"><span role="cell">Sales and accounting data</span><span role="cell">Plus phones, reviews, fuel and card spend</span></div><div role="row"><span role="cell">You build it, or hire IT</span><span role="cell">We build it and keep it running</span></div><div role="row"><span role="cell">Shows what happened</span><span role="cell">Says why, and what to do next</span></div></div>
-<div class="anyt"><h3>If you can name it, we can track it.</h3>
-<p>The sample above is one owner's version. Yours is built around what you care about, from your own systems, and it grows as you think of new things to watch.</p>
-<details class="fold" open><summary>See 36 things owners track</summary>
-<div class="chips"><span class="k">Cash vs. bills due</span><span>Daily sales</span><span>Gross profit</span><span>Margin by customer</span><span>AR aging</span><span>Open POs</span><span class="k">Key-customer habits</span><span class="k">New online reviews</span><span class="k">Stock on hold</span><span class="k">Card spend</span><span>Vehicle miles and fuel</span><span>Deliveries made</span><span class="k">Late deliveries</span><span>Routes that left late or didn't run</span><span class="k">Safety incidents</span><span>Overtime</span><span>Labor % of sales</span><span>Vendor price increases</span><span>New vendors added</span><span>Refunds, voids and discounts</span><span>Tax due dates</span><span>Insurance renewals</span><span class="k">Unhappy customers in call reports</span><span>Sales calls vs. normal</span><span class="k">Unanswered calls</span><span>Calls taken per person vs. normal</span><span>Voicemail on before closing</span><span>Lead response time</span><span>Quotes not followed up</span><span>Returns and credits</span><span>Warranty claims</span><span>Dead stock</span><span>Website orders</span><span>Who's out this week</span><span>Employee turnover</span><span>Job profitability</span><span class="more">+ whatever keeps you up at night</span></div></details></div>
-
+<div class="any"><h3>If you can name it, we can track it.</h3>
+<p>You choose what matters. We build the dashboard from your own systems and keep it running.</p>
+<ul class="wt">
+<li style="--c:#4C9AFF"><b>Money</b><span>Daily sales, profit margins, overdue invoices, cash against bills due, card spending</span></li>
+<li style="--c:#8B3DFF"><b>Customers</b><span>Ordering habits, complaints, online reviews, returns</span></li>
+<li style="--c:#FF6A00"><b>Phones and sales</b><span>Unanswered calls, sales calls made, quotes nobody followed up on</span></li>
+<li style="--c:#B8F200"><b>Buying and stock</b><span>Open orders, vendor price increases, stock on hold, stock that isn&rsquo;t selling</span></li>
+<li style="--c:#4C9AFF"><b>Vehicles and deliveries</b><span>Late deliveries, routes that left late or didn&rsquo;t run, miles and fuel</span></li>
+<li style="--c:#8B3DFF"><b>People and safety</b><span>Overtime, who&rsquo;s out this week, accidents and incidents</span></li>
+</ul></div>
 </div></section>
 
 <section id="process"><div class="w">
@@ -535,5 +444,4 @@ const el=document.getElementById('rotl');let i=0;
 const hold=t=>Math.max(5500,3000+45*t.length);function nx(){el.classList.add('out');setTimeout(()=>{i=(i+1)%P.length;el.textContent=P[i];el.classList.remove("out");setTimeout(nx,hold(P[i]))},500)}
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(nx,hold(P[0]));
 }</script>
-<script>if(matchMedia('(max-width:820px)').matches)document.querySelectorAll('.fold').forEach(d=>d.open=false);addEventListener('beforeprint',()=>document.querySelectorAll('.fold').forEach(d=>d.open=true))</script>
 </body></html>
