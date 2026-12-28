@@ -56,10 +56,8 @@ section{padding:96px 0;border-top:1px solid var(--line)}
 .row b{display:block;font-weight:500;color:#fff}.row span{color:var(--mute);font-size:14px}
 kbd{font:400 12px/18px Inter;color:var(--body);background:linear-gradient(#121212,#0d0d0d);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
 .pal .foot{display:flex;justify-content:flex-end;gap:8px;align-items:center;padding:10px 12px 4px;margin-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:48px}
-.steps div,.del div{border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--surf)}
-.steps small{display:inline-block;font-size:12px;letter-spacing:.4px;color:var(--chr);background:#B8F2001f;border-radius:4px;padding:2px 8px;margin-bottom:14px}
-.steps p,.del p{color:var(--mute);margin:0}
+.del div{border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--surf)}
+.del p{color:var(--mute);margin:0}
 .del{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:48px}
 .del div{background:var(--elev)}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:center}
@@ -73,6 +71,17 @@ input:focus,textarea:focus,a:focus-visible,button:focus-visible{outline:2px soli
 footer{padding:64px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer img{height:28px;width:auto}
 .note{font-size:13px;color:var(--ash);margin-top:8px}
+.tl4{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tl4 li{position:relative;display:flex;flex-direction:column}
+.tl4 .n{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--c);background:var(--canvas);color:#fff;font-size:17px;font-weight:600;margin-bottom:16px}
+.tl4 li:not(:last-child)::after{content:"";position:absolute;top:21px;left:52px;right:-8px;height:2px;background:linear-gradient(90deg,var(--c),#3a3e40)}
+.tl4 .bx{flex:1;display:flex;flex-direction:column;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:20px 18px;background:var(--surf)}
+.tl4 h3{font-size:20px}
+.tl4 p{color:#b4b5b6;margin:0}
+.tl4 li:last-child .bx{border-color:var(--c);background:#B8F0000f}
+.tlf{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:28px}.tlf p{margin:0;color:var(--ink);max-width:760px}
+@media screen and (max-width:980px){.tl4{grid-template-columns:minmax(0,1fr);gap:16px}.tl4 li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;align-items:stretch}.tl4 .n{margin:0}.tl4 li:not(:last-child)::after{top:48px;bottom:-12px;left:21px;right:auto;width:2px;height:auto;background:linear-gradient(var(--c),#3a3e40)}}
+@media print{.tl4{gap:8px}.tl4 h3{font-size:14px}.tl4 .n{width:44px}.tl4 .bx{padding:12px}.tl4 p,.tl4 li:not(:last-child)::after{right:-5px}.tlf{break-inside:avoid}.tlf .btn{display:none}}
 @media(max-width:820px){nav .w{height:72px}nav img{height:50px}.hero{flex-direction:column;justify-content:flex-start;padding-top:calc(min(44vw,230px) + 40px)}#eye,#eyeglow{top:20px;height:min(44vw,230px);left:4px}#eye{transform:none}#eyeglow{transform:scale(1.35)}section{padding:64px 0}.ht{width:100%;padding:16px 0;background:linear-gradient(#07080a00,#07080add 48px)}.hero .w,.about{grid-template-columns:1fr}nav .l a:not(.btn){display:none}.row kbd{display:none}.btn{height:44px}}
 @media print{
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -81,7 +90,7 @@ footer .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap}footer img{hei
  #rain{display:none}
  body{font-size:11pt}h1{font-size:30pt}h2{font-size:20pt}
  section,.hero{padding:22px 0;break-inside:avoid}
- .row,.steps div,.del div{break-inside:avoid}
+ .row,.del div{break-inside:avoid}
 }
 html{scroll-padding-top:140px}
 .path{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:48px}
@@ -179,7 +188,7 @@ form[hidden]{display:none}label{font-size:14px;color:var(--body);margin-bottom:-
 @media(max-width:820px){
  html{scroll-padding-top:84px}
  nav .l{gap:12px}#mb{display:grid;gap:5px;place-content:center;width:44px;height:44px;background:none;border:1px solid var(--line);border-radius:8px;cursor:pointer}#mb i{width:18px;height:2px;background:#fff}nav .l .btn{height:44px}
- .path,.steps,.del,.build,.run{margin-top:28px}
+ .path,.tl4,.del,.build,.run{margin-top:28px}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @page{size:8.55in 11.05in;margin:.525in;background:#07080a}
@@ -296,13 +305,16 @@ form[hidden]{display:none}label{font-size:14px;color:var(--body);margin-bottom:-
 </div></section>
 
 <section id="process"><div class="w">
-<div class="head"><h2><span class="grad">How it works</span></h2><p>A fixed-scope engagement, start to finish in about a month.</p></div>
-<div class="steps">
-<div><small>Step one</small><h3>Intro call</h3><p>Your goals and what data you have. No cost, no pressure.</p></div>
-<div><small>Step two</small><h3>Data pull</h3><p>Sales and invoice history, emails and phone records from your systems, plus short staff interviews.</p></div>
-<div><small>Step three</small><h3>Analysis</h3><p>AI review of every line, customer and channel, checked by a person who knows small business.</p></div>
-<div><small>Step four</small><h3>Plan</h3><p>Your first dashboard, ranked opportunities, a 90-day roadmap and the Automation Map. Then you choose what to build.</p></div>
-</div></div></section>
+<div class="head"><h2><span class="grad">How the evaluation works</span></h2><p>You run your business. We do the digging. Timing depends on the size of your business.</p></div>
+<ol class="tl4">
+<li style="--c:#4C9AFF"><b class="n" aria-hidden="true">1</b><div class="bx"><h3>Introduction</h3><p>A 30-minute meeting by video or phone. We explain how we work. You tell us about your business and your goals. No cost or obligation.</p></div></li>
+<li style="--c:#6C7BFF"><b class="n" aria-hidden="true">2</b><div class="bx"><h3>Proposal</h3><p>A written scope, fixed price and schedule. Work begins once you approve it.</p></div></li>
+<li style="--c:#A77BFF"><b class="n" aria-hidden="true">3</b><div class="bx"><h3>Information gathering</h3><p>We help you set up your company&rsquo;s own Claude account, so your sales, invoices, emails and phone records stay with you. Then we interview you and your key people.</p></div></li>
+<li style="--c:#FF6A00"><b class="n" aria-hidden="true">4</b><div class="bx"><h3>Analysis</h3><p>AI finds the patterns. We check the numbers and put hours or dollars on the biggest fixes.</p></div></li>
+<li style="--c:#B8F000"><b class="n" aria-hidden="true">5</b><div class="bx"><h3>Results</h3><p>Your first dashboard shows what your data revealed, and we review the top three fixes together. Build some, all or none. The plan is yours to keep.</p></div></li>
+</ol>
+<div class="tlf"><p>Claude is the AI we use. The subscription is billed to you, and we confirm the cost in advance.</p><a class="btn" href="#contact">Book a meeting</a></div>
+</div></section>
 
 <section id="deliverables"><div class="w">
 <div class="head"><h2><span class="grad">What you get</span></h2></div>
